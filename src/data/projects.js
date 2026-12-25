@@ -61,8 +61,8 @@ export const projects = [
     kind: 'Deep learning research', period: 'June 2024–present', role: 'First author · model design and evaluation',
     tags: ['PyTorch', 'BiLSTM', 'Cross-attention', 'Mixture-of-Experts', 'Bioinformatics'],
     summary: 'Research on peptide–HLA prediction that combines sequence representations and several expert groups, published at ICCBB 2025 (ACM).',
-    image: null, // drop an illustration in public/figures/ and set e.g. 'figures/mhpe.webp'
-    imageAlt: 'Illustration of MHPE: a peptide and an HLA molecule feeding several expert networks that are combined into one prediction.',
+    image: 'figures/mhpe.webp',
+    imageAlt: 'First page of the MHPE paper at ICCBB 2025, showing the title, authors and abstract.',
     facts: [['ICCBB 2025', 'ACM publication'], ['5-fold', 'grouped validation']], repository: null, publication: 'https://doi.org/10.1145/3789938.3789948',
     question: 'How can a model combine different biological signals when predicting peptide–HLA interactions for neoantigen candidate prioritisation?',
     contribution: 'Designed and implemented a Mixture-of-Experts framework in PyTorch that combines sequence encoding, recurrent modelling and peptide–HLA cross-attention, and evaluated it with grouped five-fold validation and ablations.',
