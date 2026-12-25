@@ -4,7 +4,7 @@ import { publications } from '../data/projects.js';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Research · Hoang Huu Bach" active="Research">
-  <section class="wrap page-intro"><h1>Research</h1><p>Deep learning for biological sequences, quantum and heuristic optimisation, and anomaly detection. Four peer-reviewed papers, one as first author at ACM ICCBB 2025.</p></section>
+  <section class="wrap page-intro"><h1>Research</h1><p>Deep learning for biological sequences, quantum and heuristic optimisation, and anomaly detection. Four peer-reviewed papers, three of them as first author (ACM ICCBB 2025, Springer FDSE 2024, ICAART 2023).</p></section>
   <section class="wrap section" style="padding-top:48px" aria-labelledby="pubs">
     <div class="section-head"><h2 id="pubs">Publications</h2></div>
     <ul class="rows">{publications.map(item => <li><span class="side">{item.venue}</span><div><h3><a href={item.url}>{item.title}</a></h3></div></li>)}</ul>
