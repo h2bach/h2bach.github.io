@@ -5,11 +5,16 @@ import lineageSvg from '../assets/bquant-lineage.svg?raw';
 export const projects = [
   {
     slug: 'heartcare', title: 'HeartCare AI', subtitle: 'A hospital information assistant that cites its sources',
-    kind: 'LLM agent & retrieval', period: 'July 2026', role: 'Team member · retrieval, citations and data',
+    kind: 'LLM agent & retrieval', period: 'July 2026', role: 'Creator · product idea, retrieval, citations and data',
     tags: ['Go', 'Python', 'RAG', 'BGE-M3', 'MCP', 'React / TypeScript', 'Docker'],
-    summary: 'A Vietnamese-language assistant built for a Hanoi Heart Hospital challenge brief. An LLM agent answers questions about services, prices, health-insurance (BHYT) coverage, procedures and doctor schedules, cites the passages it used, and refuses or redirects when evidence is missing or a question sounds like an emergency.',
-    image: null, // drop an illustration in public/figures/ and set e.g. 'figures/heartcare.webp'
-    imageAlt: 'Illustration of HeartCare AI: a patient asks a hospital chat assistant, which answers with numbered source citations.',
+    summary: 'A Vietnamese-language assistant for patients of Hanoi Heart Hospital. An LLM agent answers questions about services, prices, health-insurance (BHYT) coverage, procedures and doctor schedules, cites the passages it used, and refuses or redirects when evidence is missing or a question sounds like an emergency.',
+    image: 'figures/heartcare/demo-1.webp',
+    imageAlt: 'HeartCare AI chat answering a question about pacemaker implantation: the reference price, BHYT coverage note and the cited source row.',
+    shots: [
+      { src: 'figures/heartcare/demo-2.webp', alt: 'Answer to a report of severe chest pain telling the user to call 115 and giving no treatment advice.', caption: 'Emergency symptoms are routed to 115 with no medical advice.' },
+      { src: 'figures/heartcare/demo-3.webp', alt: 'Answer describing outpatient reception steps from the hospital procedure document.', caption: 'A procedure question, answered from the reception process document.' }
+    ],
+    shotsNote: 'Screenshots from a local run of the repository’s retrieval-only demo mode, which answers from retrieved passages without calling an LLM. Sidebar cropped. The screenshot at the top shows a price and coverage question answered with its source row.',
     facts: [['12,757', 'indexed chunks'], ['0.96', 'Recall@1 after reranking'], ['16', 'MCP tools']],
     repository: 'https://github.com/h2bach/hospital-chatbot',
     glance: [
@@ -18,7 +23,7 @@ export const projects = [
       'Every answer carries numbered citations; opening one shows the cited passage and its neighbours from the same section.'
     ],
     question: 'How can a hospital assistant answer patients’ administrative questions quickly without inventing prices, rules or schedules?',
-    contribution: 'In the team, I built the path from documents to cited answers: a BHYT index that keeps each covered service linked to its legal basis, evidence retrieval over MCP with inline citations and a “view context” API, reranking and the retrieval evaluation. I also wrote the synthetic hospital dataset and the data-service API schema used during development, and prepared the repository for public release.',
+    contribution: 'I came up with HeartCare AI and built the path from documents to cited answers: a BHYT index that keeps each covered service linked to its legal basis, evidence retrieval over MCP with inline citations and a “view context” API, reranking and the retrieval evaluation. I also wrote the synthetic hospital dataset and the data-service API schema used during development, and prepared the repository for public release.',
     sections: [
       { heading: 'Architecture', text: 'Four services run under Docker Compose. Only the chat (port 8080) and the data dashboard (port 8082) are exposed; the retrieval core and the hospital information service talk inside the Docker network. Retrieval runs on CPU by default.', bullets: ['Web chat (React, Vite, TypeScript) → AI agent and API (Go) with an LLM provider (DeepSeek or Gemini).', 'Agent → MCP layer: searchRAG, 14 hospital-data tools and a clock tool.', 'MCP → retrieval core (Python: BM25, BGE-M3, fusion, reranking) and hospital info service (Go: doctors, rooms, schedules).', 'A React data dashboard reads the hospital info service.'] },
       { heading: 'Retrieval that can be checked', text: 'Questions are answered from three sources. Each chunk keeps its source line and, for BHYT entries, the legal documents it rests on, so a citation can point back to the exact row.', table: [['Source', 'Chunks', 'What it holds'], ['BHYT coverage data', '9,750', 'Covered services, prices and 19 linked legal documents'], ['Hospital price list', '2,946', 'Service names and prices, normalised from the published list'], ['Reception process', '61', 'Steps of the patient intake procedure']] },
