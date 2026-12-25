@@ -113,3 +113,29 @@ export const skills = [
   ['Data', 'Python, SQL, dbt, DuckDB, Parquet, BigQuery target, data tests'],
   ['Software', 'Go, Python, TypeScript/React, Node.js, Docker Compose, Git, Linux']
 ];
+
+// Teaching: courses taught and open course materials.
+export const teaching = {
+  intro: 'I have taught programming, algorithms and statistics since 2023, first as a teaching assistant at VNU-UET and, since October 2026, as a lecturer at PTIT. I write my own lab materials so students learn by running code on real data.',
+  materials: [
+    {
+      title: 'Probability and Statistics labs (UET.MAT1052)', place: 'VNU-UET · 2026', lang: 'Vietnamese',
+      image: 'figures/teaching/mat1052-labs.webp', imageAlt: 'Four charts from the labs: a penguin scatter plot, violin plots by species, a binomial tail region and training versus validation error.',
+      text: 'A full semester of Jupyter labs for the course: 14 weekly notebooks plus a supplementary lab, each opening with a concrete question, from summarising data and conditional probability to bootstrap, hypothesis tests, causal effects, regression and logistic models. Every lab opens in Google Colab and comes in two plotting versions (Plotnine, and Matplotlib with Plotly).',
+      facts: [['14', 'weekly labs'], ['24', 'datasets'], ['2', 'plotting versions']],
+      note: 'Content follows the UET.MAT1052 syllabus and course materials translated by lecturers of the Faculty of IT, VNU-UET; the topic order draws on UC Berkeley’s Stat 20.',
+      links: [['Course repository', 'https://github.com/h2bach/UET.MAT1052-Labs-Materials'], ['Open week 1 in Colab', 'https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/main/W1_CauHoiVaDuLieu.ipynb']]
+    },
+    {
+      title: 'AI for Beginners', place: 'Short course · Sep–Oct 2026', lang: 'Vietnamese',
+      image: null, imageAlt: '',
+      text: 'A weekly course on machine-learning fundamentals for beginners, with slides, teaching scripts, homework and a student hub. It ends with two mini projects done in 14 days: a CNN that classifies clothing images and an LSTM that classifies Vietnamese feedback, each starting from a working classical-ML baseline.',
+      facts: [['2', 'mini projects'], ['14', 'days to finish']],
+      links: [['Mini-project repository', 'https://github.com/h2bach/ai4b_mini_prj']]
+    }
+  ],
+  courses: [
+    ['PTIT · since Oct 2026', 'Lecturer, Department of Software Engineering, Faculty of Information Technology 1'],
+    ['VNU-UET · 2023–2026', 'INT1008 Introduction to Programming · INT2210 Data Structures and Algorithms · COM1050 Computational Thinking · MAT1052 / MAT1101 Probability and Statistics']
+  ]
+};
