@@ -129,9 +129,9 @@ export const teaching = {
     {
       title: 'AI for Beginners', place: 'Short course · Sep–Oct 2026', lang: 'Vietnamese',
       image: null, imageAlt: '',
-      text: 'A weekly course on machine-learning fundamentals for beginners, with slides, teaching scripts, homework and a student hub. It ends with two mini projects done in 14 days: a CNN that classifies clothing images and an LSTM that classifies Vietnamese feedback, each starting from a working classical-ML baseline.',
-      facts: [['2', 'mini projects'], ['14', 'days to finish']],
-      links: [['Mini-project repository', 'https://github.com/h2bach/ai4b_mini_prj']]
+      text: 'A weekly course on machine-learning fundamentals for beginners, with slides, teaching scripts, homework and a student hub, from first models to neural networks.',
+      facts: [],
+      links: []
     }
   ],
   courses: [
