@@ -140,6 +140,11 @@ body::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 760px
 .stats span { color: var(--muted); font-size: .875rem; }
 .case-body figure { margin: 24px 0 8px; }
 .case-body figure .frame { aspect-ratio: auto; padding: clamp(12px, 3vw, 28px); }
+.note { color: var(--muted); font-size: .9375rem; }
+.shots { display: grid; gap: 28px; }
+.case-body .frame.shot, .frame.shot { aspect-ratio: auto; padding: 0; border: 1px solid var(--line); background: #fff; }
+.frame.shot img { border-radius: 0; }
+.hero-figure .frame:has(img[src*='demo']) { padding: 0; border: 1px solid var(--line); background: #fff; }
 figcaption { color: var(--faint); font-size: .8125rem; margin-top: 10px; }
 .lineage { background: var(--surface); border-radius: var(--radius); padding: 18px; overflow-x: auto; margin: 24px 0 8px; }
 .lineage svg { min-width: 720px; display: block; }

@@ -29,6 +29,9 @@ const base = import.meta.env.BASE_URL;
       {project.facts.length > 0 && <div class="stats">{project.facts.map(([value, label]) => <div><strong>{value}</strong><span>{label}</span></div>)}</div>}
       {project.glance && <ul>{project.glance.map(item => <li>{item}</li>)}</ul>}
     </section>}
+    {project.shots && <section aria-labelledby="demo"><h2 id="demo">Demo</h2>{project.shotsNote && <p class="note">{project.shotsNote}</p>}
+      <div class="shots">{project.shots.map(shot => <figure><div class="frame shot"><img src={`${base}${shot.src}`} alt={shot.alt} loading="lazy" /></div><figcaption>{shot.caption}</figcaption></figure>)}</div>
+    </section>}
     <h2>The question</h2><p>{project.question}</p>
     <h2>What I did</h2><p>{project.contribution}</p>
     {project.sections.map(section => <section>

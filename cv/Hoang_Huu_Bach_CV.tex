@@ -28,9 +28,9 @@
 \cvitem{Software}{Go, Python, TypeScript/React, Node.js, FastAPI, Docker Compose, Git, Linux/Bash, MongoDB, Elasticsearch}
 
 \section{Selected projects}
-\cventry{Jul 2026}{Team project · hospital information assistant}{HeartCare AI}{github.com/h2bach/hospital-chatbot}{}{%
+\cventry{Jul 2026}{Own product · hospital information assistant}{HeartCare AI}{github.com/h2bach/hospital-chatbot}{}{%
 \begin{itemize}
-\item Built for a Hanoi Heart Hospital challenge brief: a Vietnamese assistant that answers questions on services, prices, BHYT coverage, procedures and doctor schedules, cites its sources, and redirects emergencies to 115.
+\item Conceived a Vietnamese assistant for patients of Hanoi Heart Hospital that answers questions on services, prices, BHYT coverage, procedures and doctor schedules, cites its sources, and redirects emergencies to 115.
 \item Built the retrieval-to-citation path: a BHYT index that keeps each covered service linked to its legal basis (12,757 chunks from 3 sources, 19 legal documents), evidence retrieval over MCP, numbered inline citations and a ``view context'' API in the Go agent.
 \item Evaluated retrieval on a 28-question golden set: hybrid BM25 + BGE-M3 with reranking raised Recall@1 from 0.79 to 0.96 (MRR@5 0.98); measured per source, since reranking hurt one process/price subset.
 \item Wrote the synthetic hospital dataset and the data-service REST API and schema; services run under Docker Compose with Go, pytest and Vitest suites.
