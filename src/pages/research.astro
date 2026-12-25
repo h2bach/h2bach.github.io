@@ -3,8 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import { publications } from '../data/projects.js';
 const base = import.meta.env.BASE_URL;
 ---
-<Layout title="Research & publications | Hoang Huu Bach" active="Research">
-  <section class="wrap page-intro"><p class="eyebrow">Research & publications</p><h1>Learning from complex data.</h1><p>Biological sequences, structured scientific data, constrained allocation, and anomaly detection. Four co-authored publications complement my work in data analytics and applied machine learning.</p></section>
-  <section class="wrap section research-grid"><div><h2>MHPE</h2><p>Mixture-of-Experts modeling for peptide–HLA interactions and neoantigen candidate prioritization, combining BLOSUM62 encoding, BiLSTM, and cross-attention.</p><div class="tags"><span class="tag">Bioinformatics</span><span class="tag">Pipeline engineering</span><span class="tag">BiLSTM</span><span class="tag">Cross-attention</span><span class="tag">Mixture-of-Experts</span></div><a class="text-link" href={`${base}projects/neoantigen/`}>Research case study</a></div><div><h2>Computer Science · UET-VNU</h2><p>M.Sc. (2024–2026) and B.Sc. (2019–2023). Master’s work focused on deep learning for neoantigen discovery; undergraduate work focused on somatic mutation calling from sequencing data.</p><p>Research and teaching at UET’s Department of Computational Science & Engineering from August 2023 to September 2026.</p></div></section>
-  <section class="surface"><div class="wrap section"><p class="eyebrow">Publications</p><h2>Selected research record.</h2><ul class="publication-list" style="margin-top:30px">{publications.map(item => <li><strong><a href={item.url}>{item.title}</a></strong><small>{item.venue}</small></li>)}</ul></div></section>
+<Layout title="Research · Hoang Huu Bach" active="Research">
+  <section class="wrap page-intro"><h1>Research</h1><p>Deep learning for biological sequences, quantum and heuristic optimisation, and anomaly detection. Four peer-reviewed papers, one as first author at ACM ICCBB 2025.</p></section>
+  <section class="wrap section" style="padding-top:48px" aria-labelledby="pubs">
+    <div class="section-head"><h2 id="pubs">Publications</h2></div>
+    <ul class="rows">{publications.map(item => <li><span class="side">{item.venue}</span><div><h3><a href={item.url}>{item.title}</a></h3></div></li>)}</ul>
+  </section>
+  <section class="wrap section" aria-labelledby="edu">
+    <div class="section-head"><h2 id="edu">Education</h2></div>
+    <ul class="rows">
+      <li><span class="side">2024–2026</span><div><h3>M.Sc. Computer Science <span>· VNU University of Engineering and Technology</span></h3><p>Thesis on deep-learning models for neoantigen detection and discovery (8.3/10). The model is described in the <a href={`${base}projects/neoantigen/`}>MHPE case study</a>.</p></div></li>
+      <li><span class="side">2019–2023</span><div><h3>B.Sc. Computer Science, Honors Program <span>· VNU-UET</span></h3><p>Thesis on calling somatic mutations from next-generation sequencing data (9.7/10, A+), with the 2023 excellent thesis defense certificate.</p></div></li>
+    </ul>
+  </section>
 </Layout>

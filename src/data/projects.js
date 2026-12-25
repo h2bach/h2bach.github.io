@@ -1,76 +1,93 @@
 import lineageSvg from '../assets/bquant-lineage.svg?raw';
 
+// Projects in display order. `cover` is the illustration shown on cards and at the top of each case study.
 export const projects = [
   {
-    slug: 'bquant', number: '01', title: 'BQuant', subtitle: 'Data analytics, agentic AI & portfolio optimization',
-    category: 'Data analytics & applied AI / Personal project', period: '2025–present', role: 'Developer · ongoing personal project',
-    tags: ['Python', 'SQL / dbt', 'DuckDB', 'Agentic AI', 'Qiskit / QAOA'],
-    summary: 'A Vietnamese equity research platform combining reliable market data, quantitative trading signals, agentic analysis, and a QAOA-based portfolio optimization prototype.',
+    slug: 'heartcare', title: 'HeartCare AI', subtitle: 'A hospital information assistant that cites its sources',
+    kind: 'LLM agent & retrieval', period: 'July 2026', role: 'Team member · retrieval, citations and data',
+    tags: ['Go', 'Python', 'RAG', 'BGE-M3', 'MCP', 'React / TypeScript', 'Docker'],
+    summary: 'A Vietnamese-language assistant built for a Hanoi Heart Hospital challenge brief. An LLM agent answers questions about services, prices, health-insurance (BHYT) coverage, procedures and doctor schedules, cites the passages it used, and refuses or redirects when evidence is missing or a question sounds like an emergency.',
+    cover: { src: 'figures/heartcare-cover.svg', alt: 'A patient question goes to a Go agent, which calls a retrieval service and a hospital data API over MCP and returns an answer with numbered citations.' },
+    facts: [['12,757', 'indexed chunks'], ['0.96', 'Recall@1 after reranking'], ['16', 'MCP tools']],
+    repository: 'https://github.com/h2bach/hospital-chatbot',
+    glance: [
+      'A Go agent calls an LLM (DeepSeek or Gemini) with tool calling and reaches its data through an MCP layer: one retrieval tool, 14 hospital-data tools and a clock tool.',
+      'The retrieval service indexes the hospital price list, BHYT coverage data with its legal basis, and the patient reception process: 12,757 chunks with 0 duplicate ids.',
+      'Every answer carries numbered citations; opening one shows the cited passage and its neighbours from the same section.'
+    ],
+    question: 'How can a hospital assistant answer patients’ administrative questions quickly without inventing prices, rules or schedules?',
+    contribution: 'In the team, I built the path from documents to cited answers: a BHYT index that keeps each covered service linked to its legal basis, evidence retrieval over MCP with inline citations and a “view context” API, reranking and the retrieval evaluation. I also wrote the synthetic hospital dataset and the data-service API schema used during development, and prepared the repository for public release.',
+    sections: [
+      { heading: 'Architecture', text: 'Four services run under Docker Compose. Only the chat (port 8080) and the data dashboard (port 8082) are exposed; the retrieval core and the hospital information service talk inside the Docker network. Retrieval runs on CPU by default.', figure: { src: 'figures/heartcare-architecture.svg', alt: 'Web chat on top; a Go agent with an LLM provider; an MCP layer; below it a Python RAG core and a Go hospital info service, with a data dashboard reading the info service.', caption: 'Service layout from the repository’s Docker Compose file.' } },
+      { heading: 'Retrieval that can be checked', text: 'Questions are answered from three sources. Each chunk keeps its source line and, for BHYT entries, the legal documents it rests on, so a citation can point back to the exact row.', table: [['Source', 'Chunks', 'What it holds'], ['BHYT coverage data', '9,750', 'Covered services, prices and 19 linked legal documents'], ['Hospital price list', '2,946', 'Service names and prices, normalised from the published list'], ['Reception process', '61', 'Steps of the patient intake procedure']] },
+      { heading: 'Measuring the retriever', text: 'Retrieval was tested against a golden set of 28 questions. Lexical BM25 and BGE-M3 dense retrieval were fused with reciprocal rank fusion, then re-scored with bge-reranker-v2-m3 over the top 20 candidates. Reranking lifted Recall@1 from 0.79 to 0.96. On a separate process-and-price subset it lowered Recall@1 (0.77 to 0.69), which is why the evaluation scripts are kept in the repository and run per source.', figure: { src: 'figures/heartcare-retrieval.svg', alt: 'Bar chart: Recall at 1 is 0.82 for BM25, 0.89 for dense, 0.79 for hybrid fusion and 0.96 with the reranker.', caption: 'Recall@1 and MRR@5 on the 28-question golden set, from the repository’s evaluation output.' } },
+      { heading: 'Safety and scope', text: 'The assistant is not a medical device. It does not diagnose, prescribe or read medical records.', bullets: ['Emergency symptoms such as chest pain or fainting get an instruction to call 115 or go to the emergency department, with no treatment advice.', 'When retrieved evidence is not enough, the assistant says so and points to the hospital’s own channels.', 'API keys stay in environment variables; the public repository has security and contribution guides and an Apache 2.0 licence.'] },
+      { heading: 'Testing and delivery', text: 'The repository has test suites for each part: Go tests for the agent and the data service, pytest for the retrieval core, and Vitest for both web front ends. The system starts with one docker compose command.' }
+    ]
+  },
+  {
+    slug: 'bquant', title: 'BQuant', subtitle: 'Market data, LLM agents and portfolio optimisation for VN30',
+    kind: 'Data engineering & agents', period: '2025–present', role: 'Sole developer · personal project',
+    tags: ['Python', 'SQL / dbt', 'DuckDB', 'LLM agents', 'Qiskit / QAOA'],
+    summary: 'A Vietnamese equity research platform that combines a tested market-data warehouse, quantitative signals, custom LLM agents and a QAOA-based portfolio optimisation prototype.',
+    cover: { src: 'figures/bquant-vn30.svg', alt: 'Line chart of the VN30 index and its 200-day average over about three years, with a strip coloured by market regime.' },
     facts: [['16', 'dbt models'], ['79', 'data tests'], ['95/95', 'dbt build passing']],
     repository: 'https://github.com/h2bach/BQuant',
     report: 'projects/bquant/report/',
     glance: [
       'Python ETL loads 10 years of VN30 market data (146,058 daily rows across 62 historical constituents, plus 15-minute bars) into DuckDB and Parquet.',
       '16 dbt models in three layers are guarded by 79 data tests; the latest dbt build completed 95/95 nodes without a failure.',
-      'The marts feed a VN30 market report, a FastAPI/NiceGUI analytics app, walk-forward backtesting, LLM agents, and a QAOA portfolio prototype.'
+      'The marts feed a VN30 market report, a FastAPI/NiceGUI analytics app, walk-forward backtesting, LLM agents and a QAOA portfolio prototype.'
     ],
-    question: 'How can market data, quantitative signals, AI reasoning, and constrained portfolio construction work together in one research and decision-support platform?',
-    contribution: 'Developed the market-data foundation, SQL analytics, custom Python agents, simulated trading and backtesting workflows, and a QAOA portfolio optimization prototype for Vietnamese equities.',
-    flow: [['Market data', 'Python ingestion + DuckDB + Parquet'], ['Quantitative analytics', 'dbt models + technical signals'], ['Agentic reasoning', 'Market + symbol + risk analysis'], ['Portfolio optimization', 'QAOA / QUBO + allocation rules'], ['Trading simulation', 'Orders + cash + settlement + NAV']],
+    question: 'How can market data, quantitative signals, AI reasoning and constrained portfolio construction work together in one research and decision-support platform?',
+    contribution: 'Built the market-data foundation, the SQL analytics, custom Python agents, simulated trading and backtesting, and a QAOA portfolio optimisation prototype for Vietnamese equities.',
     sections: [
-      { heading: 'The data solution', text: 'The platform keeps canonical market observations in DuckDB and materializes Parquet files for downstream charting. Intraday delta data is kept separate from the stable base and reconciled through end-of-day workflows. A file manifest records dataset coverage and supports freshness checks.', bullets: ['Python workflows handle daily, intraday, universe, and market-index data.', 'Five staging models normalize source data; six intermediate models calculate reusable features; five marts expose analytical outputs.', 'SQL uses CTEs, joins, lag-based returns, rolling windows, and conditional quality classifications.'] },
-      { heading: 'Lineage', text: 'Six warehouse tables flow through staging, intermediate, and mart layers. The diagram is generated from the dbt manifest.', svg: lineageSvg },
-      { heading: 'Modeling decisions', text: 'The daily market-data grain is symbol × trading date. Intraday observations use symbol × bar time. Universe membership is represented separately so calculations can follow the active VN30 universe. Data quality is a first-class output rather than an implicit assumption.', table: [['Layer', 'Examples', 'Purpose'], ['Staging · 5', 'Daily OHLCV, intraday, index, universe, manifest', 'Normalize keys and source observations'], ['Intermediate · 6', 'Returns, liquidity, breadth, freshness', 'Reuse calculations across outputs'], ['Marts · 5', 'Features, market regime, technical signals, quality, agent context', 'Provide consistent downstream datasets']] },
-      { heading: 'Research features on top of the marts', text: 'The marts also feed research components that are kept separate from the data foundation:', bullets: ['Technical-indicator signals and market context.', 'Walk-forward backtesting with a simulated trading ledger.', 'Custom Python LLM agents for market, symbol, and risk analysis.', 'A QAOA portfolio-selection prototype (Qiskit simulation) with a classical fallback.'] },
-      { heading: 'Engineering choices', text: 'DuckDB and Parquet keep the research workflow accessible on one machine. The architecture separates data ingestion, analytical transformations, agent reasoning, optimization, and simulated execution so each layer can evolve independently. Current work focuses on making the combined workflow reproducible and its recommendations easier to inspect.' }
+      { heading: 'The data solution', text: 'Canonical market observations live in DuckDB, with Parquet files for downstream charting. Intraday delta data is kept apart from the stable base and reconciled at the end of the day. A file manifest records coverage and supports freshness checks. The same models also run on BigQuery through a second dbt target.', bullets: ['Python workflows handle daily, intraday, universe and market-index data.', 'Five staging models normalise source data; six intermediate models compute reusable features; five marts expose analytical outputs.', 'SQL uses CTEs, joins, lag-based returns, rolling windows and conditional quality classifications.'] },
+      { heading: 'Lineage', text: 'Six warehouse tables flow through staging, intermediate and mart layers. The diagram is generated from the dbt manifest.', svg: lineageSvg },
+      { heading: 'Modelling decisions', text: 'The daily grain is symbol × trading date; intraday observations use symbol × bar time. Universe membership is kept separately so calculations follow the active VN30 universe. Data quality is an output of its own, not an assumption.', table: [['Layer', 'Examples', 'Purpose'], ['Staging · 5', 'Daily OHLCV, intraday, index, universe, manifest', 'Normalise keys and source observations'], ['Intermediate · 6', 'Returns, liquidity, breadth, freshness', 'Reuse calculations across outputs'], ['Marts · 5', 'Features, market regime, technical signals, quality, agent context', 'Provide consistent downstream datasets']] },
+      { heading: 'Agents and optimisation on top of the marts', text: 'Research components sit on the marts and stay separate from the data foundation:', bullets: ['Technical-indicator signals and market context.', 'Walk-forward backtesting with a simulated trading ledger.', 'Custom Python LLM agents for market, symbol and risk analysis, with persisted knowledge and recommendation records.', 'A QAOA portfolio-selection prototype (Qiskit simulation) with a classical fallback.'] }
     ]
   },
   {
-    slug: 'biodiversity', number: '03', title: 'BiodiversityVN', subtitle: 'Scientific data, search & phylogenetics',
-    category: 'Data systems / Research platform', period: 'May 2025–June 2026', role: 'Platform extension & integration',
-    tags: ['Node.js', 'MongoDB', 'Elasticsearch', 'AngularJS'],
-    summary: 'Work on an existing biodiversity platform, connecting structured species data, genetic-sequence search, and phylogenetic analysis for conservation research.',
+    slug: 'neoantigen', title: 'MHPE', subtitle: 'Neoantigen prediction with a Mixture-of-Experts model',
+    kind: 'Deep learning research', period: 'June 2024–present', role: 'First author · model design and evaluation',
+    tags: ['PyTorch', 'BiLSTM', 'Cross-attention', 'Mixture-of-Experts', 'Bioinformatics'],
+    summary: 'Research on peptide–HLA prediction that combines sequence representations and several expert groups, published at ICCBB 2025 (ACM).',
+    cover: { src: 'figures/mhpe-architecture.svg', alt: 'Peptide and HLA sequences are BLOSUM62-encoded, passed through BiLSTMs and cross-attention, then combined by expert groups and a gating network into a score.' },
+    facts: [['ICCBB 2025', 'ACM publication'], ['5-fold', 'grouped validation']], repository: null, publication: 'https://doi.org/10.1145/3789938.3789948',
+    question: 'How can a model combine different biological signals when predicting peptide–HLA interactions for neoantigen candidate prioritisation?',
+    contribution: 'Designed and implemented a Mixture-of-Experts framework in PyTorch that combines sequence encoding, recurrent modelling and peptide–HLA cross-attention, and evaluated it with grouped five-fold validation and ablations.',
+    sections: [
+      { heading: 'Biologically informed inputs', text: 'Peptide and HLA sequences are encoded with BLOSUM62, which brings amino-acid similarity into the model and gives it a starting point for learning peptide–HLA relationships.' },
+      { heading: 'Sequence modelling and cross-attention', text: 'BiLSTM encoders model sequence context. Peptide–HLA cross-attention links the two inputs, so the prediction considers their relationship instead of treating them as isolated sequences.' },
+      { heading: 'Expert groups and gating', text: 'Several expert groups each contribute a prediction or representation; a gating network learns how to weight them for the final output.' },
+      { heading: 'Evaluation', text: 'Accuracy and ROC-AUC were reported at ICCBB 2025. Continuing ablation work examines how each expert group contributes.', bullets: ['Grouped five-fold validation to test generalisation.', 'Ablations that remove individual signals and experts.'] }
+    ]
+  },
+  {
+    slug: 'biodiversity', title: 'BiodiversityVN', subtitle: 'From species records to phylogenetic trees',
+    kind: 'Scientific data platform', period: 'May 2025–June 2026', role: 'Platform extension and integration',
+    tags: ['Node.js', 'MongoDB', 'Elasticsearch', 'BLAST', 'IQ-TREE'],
+    summary: 'Extension of an existing biodiversity platform that connects structured species data, genetic-sequence search and phylogenetic analysis for conservation research.',
+    cover: { src: 'figures/biodiversity-pipeline.svg', alt: 'Species records are imported, stored in MongoDB, searched with Elasticsearch and BLAST, aligned with MUSCLE and turned into a tree with IQ-TREE.' },
     facts: [], repository: 'https://github.com/h2bach/dnatracker_clone',
-    question: 'How can researchers search species records and move from genetic sequences to a phylogenetic tree within one scientific data platform?',
-    contribution: 'Refactored and extended an existing platform for a new database and phylogenetic-inference workflow, connecting structured species records with search and biological analysis tools.',
-    flow: [['Import & manage', 'CSV + species + genetic records'], ['Search', 'MongoDB + Elasticsearch + BLAST'], ['Analyze', 'MUSCLE alignment + IQ-TREE']],
+    question: 'How can researchers search species records and move from genetic sequences to a phylogenetic tree within one platform?',
+    contribution: 'Refactored and extended an existing Node.js/AngularJS platform for a new database and a phylogenetic-inference workflow, connecting species records with search and analysis tools.',
     sections: [
-      { heading: 'The data solution', text: 'The application stores species and genetic records through Mongoose models, indexes searchable records in Elasticsearch, and exposes workflows through a Node.js/Express API and AngularJS interface.', bullets: ['Species records connect names, classifications, descriptions, accession identifiers, and gene sequences.', 'CSV import maps columns, filters empty genetic data, and merges or deduplicates records.', 'Search combines record retrieval with local DNA matching and an NCBI fallback.'] },
-      { heading: 'From data to scientific analysis', text: 'The sequence-search workflow prepares FASTA inputs, parses BLAST results, normalizes accession identifiers, and passes selected sequences into MUSCLE and IQ-TREE. Tree output is produced in Newick format for further use.', table: [['Stage', 'Implementation', 'Purpose'], ['Structured data', 'Species and gene models', 'Keep biological records usable across workflows'], ['Retrieval', 'Elasticsearch + BLAST', 'Support text and sequence search'], ['Analysis', 'MUSCLE + IQ-TREE', 'Align sequences and infer phylogenetic trees']] },
-      { heading: 'Integration work', text: 'The project involved extending a legacy scientific application: adapting the database, refactoring existing functionality, and integrating a phylogenetic-inference workflow.', bullets: ['Connect record identifiers across imported files, stored species data, and external search results.', 'Maintain the interfaces between the web application and sequence-analysis tools.', 'Research funding: Ministry of Science and Technology project CN.3780.'] },
-      { heading: 'Engineering lessons', text: 'Scientific data systems need explicit identifiers and normalization across database records, imported files, external search results, and analysis tools. Extending a legacy application also requires understanding its existing model and interfaces before introducing new behavior.' }
-    ]
-  },
-  {
-    slug: 'neoantigen', number: '02', title: 'MHPE', subtitle: 'Neoantigen prediction with Mixture-of-Experts',
-    category: 'Applied machine learning / Research', period: 'June 2024–present', role: 'Researcher · model design & evaluation',
-    tags: ['Bioinformatics', 'Pipeline engineering', 'PyTorch', 'BiLSTM', 'Cross-attention', 'Mixture-of-Experts'],
-    summary: 'Research on peptide–HLA prediction using sequence representations and multiple expert groups, reported at ICCBB 2025.',
-    facts: [['2025', 'ICCBB publication']], repository: null, publication: 'https://doi.org/10.1145/3789938.3789948',
-    question: 'How can a model combine different biological signals when predicting peptide–HLA interactions for neoantigen candidate prioritization?',
-    contribution: 'Designed and implemented a Mixture-of-Experts framework combining sequence encoding, recurrent modeling, and peptide–HLA cross-attention for neoantigen candidate prioritization.',
-    flow: [['Represent', 'BLOSUM62 sequence encoding'], ['Model', 'BiLSTM + cross-attention experts'], ['Combine', 'Gating network + prediction']],
-    sections: [
-      { heading: 'Biologically informed sequence representations', text: 'The framework represents peptide and HLA sequences using BLOSUM62-based encoding. These representations bring amino-acid similarity into the model and provide the inputs for learning peptide–HLA relationships.' },
-      { heading: 'Sequence modeling & cross-attention', text: 'BiLSTM components model the sequence context. Peptide–HLA cross-attention links the two inputs so the prediction can consider their relationship, rather than treating them as isolated sequences.' },
-      { heading: 'Expert groups & gating', text: 'The architecture combines multiple expert groups through a gating network. Each group contributes a prediction or representation; the gating mechanism determines how those contributions are combined for the final output. The resulting framework supports peptide–HLA binding and presentation prediction for neoantigen candidate prioritization.' },
-      { heading: 'Research & evaluation', text: 'The core work was reported at ICCBB 2025 in a paper on neo-antigen prediction using Mixture-of-Experts for HLA–peptide interactions. Continuing ablation work examines how individual expert groups contribute to predictions.', bullets: ['Represent peptide and HLA inputs using biologically informed sequence encoding.', 'Model sequence relationships through recurrent experts and cross-attention.', 'Combine expert contributions through a gating mechanism and analyze the resulting predictions.'] },
-      { heading: 'A complementary engineering perspective', text: 'The project brings together biological sequence data, model design, structured experimentation, and technical writing. Alongside BQuant, it reflects my interest in both the data foundation and the models built on top of it.' }
+      { heading: 'The data solution', text: 'Species and genetic records are stored through Mongoose models, indexed in Elasticsearch, and exposed through a Node.js/Express API and an AngularJS interface.', bullets: ['Records connect names, classifications, descriptions, accession identifiers and gene sequences.', 'CSV import maps columns, filters empty genetic data, and merges or deduplicates records.', 'Search combines record retrieval with local DNA matching and an NCBI fallback.'] },
+      { heading: 'From data to analysis', text: 'The sequence workflow prepares FASTA inputs, parses BLAST results, normalises accession identifiers and passes selected sequences to MUSCLE and IQ-TREE. Trees are written in Newick format.', table: [['Stage', 'Implementation', 'Purpose'], ['Structured data', 'Species and gene models', 'Keep records usable across workflows'], ['Retrieval', 'Elasticsearch + BLAST', 'Text and sequence search'], ['Analysis', 'MUSCLE + IQ-TREE', 'Align sequences and infer trees']] },
+      { heading: 'Context', text: 'Research funding: Ministry of Science and Technology project CN.3780.' }
     ]
   }
 ];
 
-// Two equally featured projects: applied ML and market analytics.
-export const primaryProjects = ['neoantigen', 'bquant'].map(slug => projects.find(project => project.slug === slug));
-export const supportingProjects = projects.filter(project => !primaryProjects.includes(project));
-
 export const experience = [
-  { date: 'Oct 2026–present', title: 'Lecturer', company: 'PTIT · Faculty of Information Technology 1', text: ['Lecturer in the Department of Software Engineering, Posts and Telecommunications Institute of Technology.', 'Machine-learning research in cancer genomics and neoantigen discovery. Natural language processing and model optimization & quantization.'] },
-  { date: 'Aug 2023–Sep 2026', title: 'Research Assistant & Teaching Assistant', company: 'UET · Vietnam National University', text: 'Machine-learning research in cancer genomics and neoantigen discovery. Teaching programming, algorithms, computational thinking, probability, and statistics.' },
-  { date: 'Feb–Aug 2024', title: 'Data Crawling Collaborator', company: 'LEXENGINE', text: 'Crawled Vietnamese legal documents for LEXCentra and worked with document properties and word2vec-based classification.' },
-  { date: 'Oct 2023–Feb 2024', title: 'Data Operations Intern', company: 'Singapore-based hedge fund', text: 'Extracted and prepared data with Python and SQL for researchers, built Plotly and Tableau visualizations, and deployed a Dash dashboard for research outputs.' },
-  { date: 'Jun–Nov 2023', title: 'Technical Support Specialist', company: 'Synodus JSC.', text: 'Supported platform users, troubleshooting reported problems and escalating technical issues to developers.' },
-  { date: 'May–Sep 2022', title: 'AI Engineer Intern', company: 'GHTK Tech · NLP Department', text: 'Applied fastText to semantic and address retrieval and worked on search functionality.' }
+  { date: 'Oct 2026–now', title: 'Lecturer', company: 'PTIT · Faculty of Information Technology 1', text: 'Department of Software Engineering. Research in machine learning for cancer genomics, natural language processing, and model optimisation and quantisation.' },
+  { date: 'Aug 2023–Sep 2026', title: 'Research and teaching assistant', company: 'VNU University of Engineering and Technology', text: 'Deep learning for neoantigen discovery. Taught programming, data structures and algorithms, computational thinking, and probability and statistics.' },
+  { date: 'Feb–Aug 2024', title: 'Data crawling collaborator', company: 'LEXENGINE', text: 'Collected Vietnamese legal documents for the LEXCentra retrieval system and organised the corpus with word2vec-based classification.' },
+  { date: 'Oct 2023–Feb 2024', title: 'Data operations intern', company: 'Singapore-based hedge fund', text: 'Prepared datasets for researchers with Python and SQL, built Plotly and Tableau charts, and deployed a Dash dashboard for research outputs.' },
+  { date: 'Jun–Nov 2023', title: 'Technical support specialist', company: 'Synodus JSC', text: 'Reproduced platform issues for users and escalated them to developers.' },
+  { date: 'May–Sep 2022', title: 'AI engineer intern', company: 'GHTK Tech · NLP department', text: 'Used fastText for Vietnamese address retrieval and search suggestions; the optimised lookups ran about 300× as fast as Elasticsearch full-text search alone.' }
 ];
 
 export const publications = [
@@ -78,4 +95,11 @@ export const publications = [
   { title: 'Quantum Approach for Constructing Phylogenetic Maximum Parsimony Tree', venue: 'FDSE 2024 · Springer', url: 'https://doi.org/10.1007/978-981-96-0437-1_12' },
   { title: 'An Empirical Heuristic Algorithm for Solving the Student-Project Allocation Problem with Ties', venue: 'ICAART 2023', url: 'https://doi.org/10.5220/0011731800003393' },
   { title: 'An Improved Reverse Distillation Model for Unsupervised Anomaly Detection', venue: 'IMCOM 2023 · IEEE', url: 'https://doi.org/10.1109/IMCOM56909.2023.10035610' }
+];
+
+export const skills = [
+  ['LLM systems', 'Retrieval (BM25, BGE-M3, reranking), tool calling, MCP, citations, retrieval evaluation'],
+  ['Machine learning', 'PyTorch, sequence models, attention, Mixture-of-Experts, ablations'],
+  ['Data', 'Python, SQL, dbt, DuckDB, Parquet, BigQuery target, data tests'],
+  ['Software', 'Go, Python, TypeScript/React, Node.js, Docker Compose, Git, Linux']
 ];
