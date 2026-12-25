@@ -1,13 +1,15 @@
 import lineageSvg from '../assets/bquant-lineage.svg?raw';
 
-// Projects in display order. `cover` is the illustration shown on cards and at the top of each case study.
+// Projects in display order. `image` is the illustration shown on cards and at the top of each case study;
+// while it is null, a plain colour panel with the project name is shown instead.
 export const projects = [
   {
     slug: 'heartcare', title: 'HeartCare AI', subtitle: 'A hospital information assistant that cites its sources',
     kind: 'LLM agent & retrieval', period: 'July 2026', role: 'Team member · retrieval, citations and data',
     tags: ['Go', 'Python', 'RAG', 'BGE-M3', 'MCP', 'React / TypeScript', 'Docker'],
     summary: 'A Vietnamese-language assistant built for a Hanoi Heart Hospital challenge brief. An LLM agent answers questions about services, prices, health-insurance (BHYT) coverage, procedures and doctor schedules, cites the passages it used, and refuses or redirects when evidence is missing or a question sounds like an emergency.',
-    cover: { src: 'figures/heartcare-cover.svg', alt: 'A patient question goes to a Go agent, which calls a retrieval service and a hospital data API over MCP and returns an answer with numbered citations.' },
+    image: null, // drop an illustration in public/figures/ and set e.g. 'figures/heartcare.webp'
+    imageAlt: 'Illustration of HeartCare AI: a patient asks a hospital chat assistant, which answers with numbered source citations.',
     facts: [['12,757', 'indexed chunks'], ['0.96', 'Recall@1 after reranking'], ['16', 'MCP tools']],
     repository: 'https://github.com/h2bach/hospital-chatbot',
     glance: [
@@ -18,9 +20,9 @@ export const projects = [
     question: 'How can a hospital assistant answer patients’ administrative questions quickly without inventing prices, rules or schedules?',
     contribution: 'In the team, I built the path from documents to cited answers: a BHYT index that keeps each covered service linked to its legal basis, evidence retrieval over MCP with inline citations and a “view context” API, reranking and the retrieval evaluation. I also wrote the synthetic hospital dataset and the data-service API schema used during development, and prepared the repository for public release.',
     sections: [
-      { heading: 'Architecture', text: 'Four services run under Docker Compose. Only the chat (port 8080) and the data dashboard (port 8082) are exposed; the retrieval core and the hospital information service talk inside the Docker network. Retrieval runs on CPU by default.', figure: { src: 'figures/heartcare-architecture.svg', alt: 'Web chat on top; a Go agent with an LLM provider; an MCP layer; below it a Python RAG core and a Go hospital info service, with a data dashboard reading the info service.', caption: 'Service layout from the repository’s Docker Compose file.' } },
+      { heading: 'Architecture', text: 'Four services run under Docker Compose. Only the chat (port 8080) and the data dashboard (port 8082) are exposed; the retrieval core and the hospital information service talk inside the Docker network. Retrieval runs on CPU by default.', bullets: ['Web chat (React, Vite, TypeScript) → AI agent and API (Go) with an LLM provider (DeepSeek or Gemini).', 'Agent → MCP layer: searchRAG, 14 hospital-data tools and a clock tool.', 'MCP → retrieval core (Python: BM25, BGE-M3, fusion, reranking) and hospital info service (Go: doctors, rooms, schedules).', 'A React data dashboard reads the hospital info service.'] },
       { heading: 'Retrieval that can be checked', text: 'Questions are answered from three sources. Each chunk keeps its source line and, for BHYT entries, the legal documents it rests on, so a citation can point back to the exact row.', table: [['Source', 'Chunks', 'What it holds'], ['BHYT coverage data', '9,750', 'Covered services, prices and 19 linked legal documents'], ['Hospital price list', '2,946', 'Service names and prices, normalised from the published list'], ['Reception process', '61', 'Steps of the patient intake procedure']] },
-      { heading: 'Measuring the retriever', text: 'Retrieval was tested against a golden set of 28 questions. Lexical BM25 and BGE-M3 dense retrieval were fused with reciprocal rank fusion, then re-scored with bge-reranker-v2-m3 over the top 20 candidates. Reranking lifted Recall@1 from 0.79 to 0.96. On a separate process-and-price subset it lowered Recall@1 (0.77 to 0.69), which is why the evaluation scripts are kept in the repository and run per source.', figure: { src: 'figures/heartcare-retrieval.svg', alt: 'Bar chart: Recall at 1 is 0.82 for BM25, 0.89 for dense, 0.79 for hybrid fusion and 0.96 with the reranker.', caption: 'Recall@1 and MRR@5 on the 28-question golden set, from the repository’s evaluation output.' } },
+      { heading: 'Measuring the retriever', text: 'Retrieval was tested against a golden set of 28 questions. Lexical BM25 and BGE-M3 dense retrieval were fused with reciprocal rank fusion, then re-scored with bge-reranker-v2-m3 over the top 20 candidates. Reranking lifted Recall@1 from 0.79 to 0.96. On a separate process-and-price subset it lowered Recall@1 (0.77 to 0.69), which is why the evaluation scripts are kept in the repository and run per source.', table: [['Retrieval setup', 'Recall@1', 'MRR@5'], ['BM25 (lexical)', '0.82', '0.82'], ['BGE-M3 dense', '0.89', '0.91'], ['Hybrid (reciprocal rank fusion)', '0.79', '0.87'], ['Hybrid + bge-reranker-v2-m3', '0.96', '0.98']] },
       { heading: 'Safety and scope', text: 'The assistant is not a medical device. It does not diagnose, prescribe or read medical records.', bullets: ['Emergency symptoms such as chest pain or fainting get an instruction to call 115 or go to the emergency department, with no treatment advice.', 'When retrieved evidence is not enough, the assistant says so and points to the hospital’s own channels.', 'API keys stay in environment variables; the public repository has security and contribution guides and an Apache 2.0 licence.'] },
       { heading: 'Testing and delivery', text: 'The repository has test suites for each part: Go tests for the agent and the data service, pytest for the retrieval core, and Vitest for both web front ends. The system starts with one docker compose command.' }
     ]
@@ -30,7 +32,8 @@ export const projects = [
     kind: 'Data engineering & agents', period: '2025–present', role: 'Sole developer · personal project',
     tags: ['Python', 'SQL / dbt', 'DuckDB', 'LLM agents', 'Qiskit / QAOA'],
     summary: 'A Vietnamese equity research platform that combines a tested market-data warehouse, quantitative signals, custom LLM agents and a QAOA-based portfolio optimisation prototype.',
-    cover: { src: 'figures/bquant-vn30.svg', alt: 'Line chart of the VN30 index and its 200-day average over about three years, with a strip coloured by market regime.' },
+    image: null, // drop an illustration in public/figures/ and set e.g. 'figures/bquant.webp'
+    imageAlt: 'Illustration of BQuant: market data flowing through a data warehouse into charts, AI agents and a portfolio.',
     facts: [['16', 'dbt models'], ['79', 'data tests'], ['95/95', 'dbt build passing']],
     repository: 'https://github.com/h2bach/BQuant',
     report: 'projects/bquant/report/',
@@ -53,7 +56,8 @@ export const projects = [
     kind: 'Deep learning research', period: 'June 2024–present', role: 'First author · model design and evaluation',
     tags: ['PyTorch', 'BiLSTM', 'Cross-attention', 'Mixture-of-Experts', 'Bioinformatics'],
     summary: 'Research on peptide–HLA prediction that combines sequence representations and several expert groups, published at ICCBB 2025 (ACM).',
-    cover: { src: 'figures/mhpe-architecture.svg', alt: 'Peptide and HLA sequences are BLOSUM62-encoded, passed through BiLSTMs and cross-attention, then combined by expert groups and a gating network into a score.' },
+    image: null, // drop an illustration in public/figures/ and set e.g. 'figures/mhpe.webp'
+    imageAlt: 'Illustration of MHPE: a peptide and an HLA molecule feeding several expert networks that are combined into one prediction.',
     facts: [['ICCBB 2025', 'ACM publication'], ['5-fold', 'grouped validation']], repository: null, publication: 'https://doi.org/10.1145/3789938.3789948',
     question: 'How can a model combine different biological signals when predicting peptide–HLA interactions for neoantigen candidate prioritisation?',
     contribution: 'Designed and implemented a Mixture-of-Experts framework in PyTorch that combines sequence encoding, recurrent modelling and peptide–HLA cross-attention, and evaluated it with grouped five-fold validation and ablations.',
@@ -69,7 +73,8 @@ export const projects = [
     kind: 'Scientific data platform', period: 'May 2025–June 2026', role: 'Platform extension and integration',
     tags: ['Node.js', 'MongoDB', 'Elasticsearch', 'BLAST', 'IQ-TREE'],
     summary: 'Extension of an existing biodiversity platform that connects structured species data, genetic-sequence search and phylogenetic analysis for conservation research.',
-    cover: { src: 'figures/biodiversity-pipeline.svg', alt: 'Species records are imported, stored in MongoDB, searched with Elasticsearch and BLAST, aligned with MUSCLE and turned into a tree with IQ-TREE.' },
+    image: null, // drop an illustration in public/figures/ and set e.g. 'figures/biodiversity.webp'
+    imageAlt: 'Illustration of BiodiversityVN: species records and DNA sequences turning into a phylogenetic tree.',
     facts: [], repository: 'https://github.com/h2bach/dnatracker_clone',
     question: 'How can researchers search species records and move from genetic sequences to a phylogenetic tree within one platform?',
     contribution: 'Refactored and extended an existing Node.js/AngularJS platform for a new database and a phylogenetic-inference workflow, connecting species records with search and analysis tools.',

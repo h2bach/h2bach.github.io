@@ -128,7 +128,7 @@ const n = report.constituents.length;
   .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8125rem;color:var(--muted);margin:6px 0 4px}
   .legend span{display:inline-flex;align-items:center;gap:7px}
   .key{display:inline-block}.key.line{width:16px;height:2px;border-radius:2px}.key.box{width:11px;height:11px;border-radius:2px}
-  .key.s1{background:#2a78d6}.key.ctx{background:#9a9893}.key.bull{background:#2a78d6}.key.neutral{background:#d6d3cb}.key.bear{background:#e34948}
+  .key.s1{background:#3b45a8}.key.ctx{background:#9a9893}.key.bull{background:#3b45a8}.key.neutral{background:#d6d3cb}.key.bear{background:#e34948}
   .chart{position:relative;width:100%;min-height:120px}
   .chart:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
   .chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -154,7 +154,7 @@ const n = report.constituents.length;
 
 <script>
   const NS = 'http://www.w3.org/2000/svg';
-  const C = { s1: '#2a78d6', ctx: '#9a9893', bull: '#2a78d6', neutral: '#d6d3cb', bear: '#e34948', grid: '#e8edf1', axis: '#c9d4de', muted: '#526373', ink: '#182c3f' };
+  const C = { s1: '#3b45a8', ctx: '#9a9893', bull: '#3b45a8', neutral: '#d6d3cb', bear: '#e34948', grid: '#ececf4', axis: '#d4d5e3', muted: '#5d6079', ink: '#161936' };
   const REG = { bullish: C.bull, neutral: C.neutral, bearish: C.bear };
   const data = JSON.parse(document.getElementById('report-data').textContent);
   const tip = document.getElementById('tooltip');
