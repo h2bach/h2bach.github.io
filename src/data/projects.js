@@ -5,7 +5,7 @@ import lineageSvg from '../assets/bquant-lineage.svg?raw';
 export const projects = [
   {
     slug: 'heartcare', title: 'HeartCare AI', subtitle: 'A hospital information assistant that cites its sources',
-    kind: 'LLM agent & retrieval', period: 'July 2026', role: 'Creator · product idea, retrieval, citations and data',
+    kind: 'LLM agent & retrieval', period: 'July 2026', role: 'Tech Lead · AI Lead · Core Engineer',
     tags: ['Go', 'Python', 'RAG', 'BGE-M3', 'MCP', 'React / TypeScript', 'Docker'],
     summary: 'A Vietnamese-language assistant for patients of Hanoi Heart Hospital. An LLM agent answers questions about services, prices, health-insurance (BHYT) coverage, procedures and doctor schedules, cites the passages it used, and refuses or redirects when evidence is missing or a question sounds like an emergency.',
     image: 'figures/heartcare/demo-1.webp',
