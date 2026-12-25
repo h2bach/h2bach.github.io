@@ -1,9 +1,10 @@
 ---
+import Visual from './Visual.astro';
 const { project } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 <a class="card" href={`${base}projects/${project.slug}/`}>
-  <div class="frame"><img src={`${base}${project.cover.src}`} alt={project.cover.alt} loading="lazy" decoding="async" /></div>
+  <Visual project={project} lazy />
   <p class="kind">{project.kind} · {project.period}</p>
   <h3>{project.title}</h3>
   <p>{project.subtitle}.</p>

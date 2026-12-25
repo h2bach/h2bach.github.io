@@ -23,8 +23,8 @@ The generated website is in `dist/`. Serve that folder with an HTTP server; open
 ## Edit the content
 
 - `src/data/projects.js`: project case studies (in display order), experience, publications and skills.
-- `public/figures/`: project illustrations (SVG) shown on cards and case studies.
-- `src/components/ProjectCard.astro`: the project card.
+- `public/figures/`: project illustrations. Add a file (for example `heartcare.webp`, 16:10) and set the project's `image` in `src/data/projects.js`; until then a colour panel with the project name is shown.
+- `src/components/ProjectCard.astro`, `src/components/Visual.astro`: the project card and its illustration slot.
 - `src/pages/index.astro`: homepage.
 - `src/pages/research.astro`: education and research introduction.
 - `src/pages/resume.astro`: resume and contact page.
