@@ -37,7 +37,7 @@ export const projects = [
     kind: 'Data engineering & agents', period: '2025–present', role: 'Sole developer · personal project',
     tags: ['Python', 'SQL / dbt', 'DuckDB', 'LLM agents', 'Qiskit / QAOA'],
     summary: 'A Vietnamese equity research platform that combines a tested market-data warehouse, quantitative signals, custom LLM agents and a QAOA-based portfolio optimisation prototype.',
-    image: null, // drop an illustration in public/figures/ and set e.g. 'figures/bquant.webp'
+    image: 'figures/bquant.webp',
     imageAlt: 'Illustration of BQuant: market data flowing through a data warehouse into charts, AI agents and a portfolio.',
     facts: [['16', 'dbt models'], ['79', 'data tests'], ['95/95', 'dbt build passing']],
     repository: 'https://github.com/h2bach/BQuant',
