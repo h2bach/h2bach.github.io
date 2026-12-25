@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
-const { title = 'Hoang Huu Bach | Data Analytics & Applied AI', description = 'Data analytics and applied machine learning. Explore BQuant, MHPE, and selected work by Hoang Huu Bach.', active = '' } = Astro.props;
+const { title = 'Hoang Huu Bach · Applied AI and machine learning', description = 'Hoang Huu Bach builds retrieval-grounded LLM assistants, data pipelines and deep-learning models. Case studies: HeartCare AI, BQuant, MHPE and BiodiversityVN.', active = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const links = [['Work', 'projects/'], ['Experience', '#experience'], ['Research', 'research/'], ['Resume', 'resume/']];
+const links = [['Work', 'projects/'], ['Research', 'research/'], ['CV', 'resume/']];
 ---
 <!doctype html>
 <html lang="en">
@@ -10,19 +10,25 @@ const links = [['Work', 'projects/'], ['Experience', '#experience'], ['Research'
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#142a40" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="header wrap">
-      <a class="identity" href={base} aria-label="Hoang Huu Bach home"><span class="monogram">HB</span><span>Hoang Huu Bach<small>Data Analytics &amp; Applied AI</small></span></a>
+      <a class="identity" href={base}>Hoang Huu Bach</a>
       <nav aria-label="Main navigation">
         {links.map(([label, url]) => <a href={`${base}${url}`} aria-current={active === label ? 'page' : undefined}>{label}</a>)}
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer class="footer wrap"><div><strong>Hoang Huu Bach</strong><p>Clear analysis. Applied models. Reproducible work.</p></div><div class="footer-links"><a href="mailto:bachhh@ptit.edu.vn">Email</a><a href="https://github.com/h2bach">GitHub</a><a href={`${base}resume/`}>Resume</a></div></footer>
+    <footer class="footer wrap">
+      <span>© 2026 Hoang Huu Bach · Hanoi</span>
+      <nav aria-label="Contact"><a href="mailto:bachhh@ptit.edu.vn">bachhh@ptit.edu.vn</a><a href="https://github.com/h2bach">GitHub</a><a href={`${base}resume/`}>CV</a></nav>
+    </footer>
   </body>
 </html>

@@ -1,0 +1,71 @@
+% CV source for public/assets/Hoang_Huu_Bach_CV.pdf. Build: xelatex Hoang_Huu_Bach_CV.tex
+\documentclass[10.5pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+\usepackage[scale=0.86,top=1.3cm,bottom=1.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Sans}
+\setsansfont{Latin Modern Sans}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{color1}{HTML}{2350D8}
+\name{Hoang Huu}{Bach}
+\title{Applied AI \& ML}
+\address{Hanoi, Vietnam}{}{}
+\phone[mobile]{(+84) 917 637 168}
+\email{bachhh@ptit.edu.vn}
+\homepage{h2bach.github.io}
+\social[github]{h2bach}
+\begin{document}
+\makecvtitle
+\vspace{-6mm}
+\section{Summary}
+\cvitem{}{M.Sc. in Computer Science who builds LLM assistants grounded in retrieval and citations, tested data pipelines and deep-learning models. Work spans a hospital information assistant (Go, Python, MCP), a market-data platform with LLM agents (dbt, DuckDB), and a first-author ACM paper on Mixture-of-Experts models. Lecturer at PTIT since October 2026.}
+
+\section{Technical skills}
+\cvitem{LLM systems}{Retrieval (BM25, BGE-M3 dense, reciprocal rank fusion, bge-reranker-v2-m3), tool calling, MCP, inline citations, golden-set retrieval evaluation (Recall@k, MRR), guardrails for out-of-scope and emergency questions}
+\cvitem{Machine learning}{PyTorch, BiLSTM, cross-attention, Mixture-of-Experts and gating, grouped cross-validation, ablations, ROC-AUC; fastText, word2vec}
+\cvitem{Data}{Python, pandas, SQL, dbt, DuckDB, Parquet, BigQuery (dbt target), data tests, Plotly, Dash, Tableau}
+\cvitem{Software}{Go, Python, TypeScript/React, Node.js, FastAPI, Docker Compose, Git, Linux/Bash, MongoDB, Elasticsearch}
+
+\section{Selected projects}
+\cventry{Jul 2026}{Team project · hospital information assistant}{HeartCare AI}{github.com/h2bach/hospital-chatbot}{}{%
+\begin{itemize}
+\item Built for a Hanoi Heart Hospital challenge brief: a Vietnamese assistant that answers questions on services, prices, BHYT coverage, procedures and doctor schedules, cites its sources, and redirects emergencies to 115.
+\item Built the retrieval-to-citation path: a BHYT index that keeps each covered service linked to its legal basis (12,757 chunks from 3 sources, 19 legal documents), evidence retrieval over MCP, numbered inline citations and a ``view context'' API in the Go agent.
+\item Evaluated retrieval on a 28-question golden set: hybrid BM25 + BGE-M3 with reranking raised Recall@1 from 0.79 to 0.96 (MRR@5 0.98); measured per source, since reranking hurt one process/price subset.
+\item Wrote the synthetic hospital dataset and the data-service REST API and schema; services run under Docker Compose with Go, pytest and Vitest suites.
+\end{itemize}}
+\cventry{2025 -- now}{Personal project · market data, LLM agents \& portfolio optimisation}{BQuant}{github.com/h2bach/BQuant}{}{%
+\begin{itemize}
+\item Python ETL of 10 years of VN30 data (146,058 daily rows, 62 historical constituents, 15-minute bars) into DuckDB and Parquet with reconciliation, freshness manifests and resilience tests.
+\item 16 dbt models (5 staging, 6 intermediate, 5 marts) guarded by 79 data tests; latest build 95/95 nodes passing; same models run on DuckDB or BigQuery.
+\item Custom Python LLM agents for market, symbol and risk analysis using warehouse context, persisted knowledge and recommendation records; walk-forward backtesting with a settlement-aware simulated ledger.
+\item QUBO formulation of asset selection, prototyped with QAOA (Qiskit, COBYLA) and an exact classical fallback.
+\end{itemize}}
+\cventry{2024 -- now}{M.Sc. research · neoantigen prediction with Mixture-of-Experts}{MHPE}{}{}{%
+\begin{itemize}
+\item Designed and implemented peptide--HLA models in PyTorch: BLOSUM62 encoding, BiLSTM context, peptide--HLA cross-attention and several expert groups combined by a gating network.
+\item Grouped five-fold validation and ablations; accuracy and ROC-AUC reported in a first-author paper at ACM ICCBB 2025.
+\end{itemize}}
+\cventry{2025 -- 2026}{Project CN.3780 · phylogenetic data platform}{BiodiversityVN}{github.com/h2bach/dnatracker\_clone}{}{%
+Extended a Node.js/AngularJS platform: MongoDB species and sequence records, CSV and accession mapping, Elasticsearch and BLAST search, MUSCLE alignment and IQ-TREE output.}
+
+\section{Experience}
+\cventry{Oct 2026 -- now}{Lecturer}{Posts and Telecommunications Institute of Technology (PTIT)}{Faculty of IT 1}{}{Department of Software Engineering. Research in machine learning for cancer genomics, natural language processing, and model optimisation and quantisation.}
+\cventry{Aug 2023 -- Sep 2026}{Research \& Teaching Assistant}{VNU University of Engineering and Technology}{}{}{Deep learning for cancer genomics and neoantigen prediction. Taught Introduction to Programming, Data Structures and Algorithms, Computational Thinking, and Probability and Statistics.}
+\cventry{Feb -- Aug 2024}{Data Crawling Collaborator}{LEXENGINE}{}{}{Collected Vietnamese legal documents for LEXCentra, an AI-assisted retrieval system, and organised the corpus with word2vec-based classification.}
+\cventry{Oct 2023 -- Feb 2024}{Data Operations Intern}{Singapore-based hedge fund}{}{}{Prepared data with Python/pandas and SQL to researchers' requests; built Plotly and Tableau visualisations and deployed a Dash dashboard of research outputs.}
+\cventry{May -- Sep 2022}{AI Engineer Intern}{GHTK Tech, NLP Department}{}{}{Used fastText for Vietnamese address retrieval and search suggestions; optimised lookups ran about 300$\times$ as fast as Elasticsearch full-text search alone.}
+\cventry{Jun -- Nov 2023}{Technical Support Specialist}{Synodus JSC}{}{}{Reproduced platform issues and escalated them to developers.}
+
+\section{Education}
+\cventry{2024 -- 2026}{M.Sc., Computer Science}{VNU University of Engineering and Technology}{}{}{Thesis: deep-learning models for neoantigen detection and discovery (8.3/10). Coursework: Statistical Machine Learning, NLP with Deep Learning, Bioinformatics for Big Data.}
+\cventry{2019 -- 2023}{B.Sc., Computer Science, Honors Program}{VNU-UET}{}{}{Thesis: somatic mutation calling from NGS data (9.7/10, A+); 2023 excellent thesis defense certificate.}
+\cvitem{Languages}{Vietnamese (native); English, IELTS Academic 7.0 (July 2026)}
+
+\section{Publications}
+\cvitem{[C1]}{B. H. Hoang, T. H. Dang. Neo-antigen prediction using Mixture of Experts for HLA-peptides interactions with multi-factors incorporated. ICCBB 2025, ACM, pp. 76--81. doi:10.1145/3789938.3789948}
+\cvitem{[C2]}{H. H. Bach, D. K. Nguyen, N. N. V. Dung. Quantum Approach for Constructing Phylogenetic Maximum Parsimony Tree. FDSE 2024, Springer CCIS 2310, pp. 158--170.}
+\cvitem{[C3]}{H. H. Bach, N. T. Thuong, S. T. Cao. An Empirical Heuristic Algorithm for Solving the Student-Project Allocation Problem with Ties. ICAART 2023, pp. 665--672.}
+\cvitem{[C4]}{N. V. Duc, H. H. Bach, L. H. Trang. An Improved Reverse Distillation Model for Unsupervised Anomaly Detection. IMCOM 2023, IEEE, pp. 1--6.}
+\end{document}

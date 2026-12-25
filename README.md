@@ -1,6 +1,6 @@
-# Hoang Huu Bach — Data Engineering & Applied AI
+# Hoang Huu Bach — Applied AI & Machine Learning
 
-An English portfolio built with Astro and published on GitHub Pages. MHPE and BQuant are the two primary projects. BiodiversityVN is supporting systems work.
+An English portfolio built with Astro and published on GitHub Pages. Case studies: HeartCare AI, BQuant, MHPE and BiodiversityVN.
 
 ## Local development
 
@@ -22,12 +22,14 @@ The generated website is in `dist/`. Serve that folder with an HTTP server; open
 
 ## Edit the content
 
-- `src/data/projects.js`: project case studies, experience, and publications.
-- `src/pages/index.astro`: homepage and equal project placement.
+- `src/data/projects.js`: project case studies (in display order), experience, publications and skills.
+- `public/figures/`: project illustrations (SVG) shown on cards and case studies.
+- `src/components/ProjectCard.astro`: the project card.
+- `src/pages/index.astro`: homepage.
 - `src/pages/research.astro`: education and research introduction.
 - `src/pages/resume.astro`: resume and contact page.
 - `src/styles/global.css`: typography, colors, and responsive layouts.
-- `public/assets/Bach_CV_Analytics.pdf`: downloadable CV. Replace after compiling the accompanying LaTeX source.
+- `cv/Hoang_Huu_Bach_CV.tex`: CV source (moderncv). Build with `xelatex` and copy the PDF to `public/assets/Hoang_Huu_Bach_CV.pdf`.
 
 ## GitHub Pages
 
@@ -51,4 +53,4 @@ Deployment configuration follows the [official Astro GitHub Pages guide](https:/
 
 ## Included pages
 
-Home, selected work, MHPE, BQuant, BiodiversityVN, research, resume, and a 404 page. Project repository links and publication links lead to external primary material. No backend or credentials are needed for the site.
+Home, work, HeartCare AI, BQuant (with the VN30 market report), MHPE, BiodiversityVN, research, CV, and a 404 page. Project repository links and publication links lead to external primary material. No backend or credentials are needed for the site.

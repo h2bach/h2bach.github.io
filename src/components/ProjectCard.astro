@@ -1,0 +1,11 @@
+---
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<a class="card" href={`${base}projects/${project.slug}/`}>
+  <div class="frame"><img src={`${base}${project.cover.src}`} alt={project.cover.alt} loading="lazy" decoding="async" /></div>
+  <p class="kind">{project.kind} · {project.period}</p>
+  <h3>{project.title}</h3>
+  <p>{project.subtitle}.</p>
+  {project.facts.length > 0 && <div class="facts">{project.facts.map(([value, label]) => <span><strong>{value}</strong> {label}</span>)}</div>}
+</a>
