@@ -87,7 +87,7 @@ const n = report.constituents.length;
     <section class="report-section method">
       <h2>Method &amp; definitions</h2>
       <dl>
-        <div><dt>Source</dt><dd>{report.sources.daily_ohlcv_base.toLocaleString('en-US')} daily OHLCV rows for {report.history_symbols} historical VN30 members and {report.sources.market_index_daily_base.toLocaleString('en-US')} index rows (VNINDEX, VN30) since {fmtDate(report.history_start)}, loaded by Python ETL into DuckDB.</dd></div>
+        <div><dt>Source</dt><dd>Multi-year daily OHLCV history for current and past VN30 members, and for the VN-Index and VN30 indices.</dd></div>
         <div><dt>Market regime &amp; trend</dt><dd>Rule-based classifications from moving averages of the index and each constituent, with market breadth for the regime.</dd></div>
         <div><dt>Liquidity</dt><dd>Each constituent's traded value (close × volume) ranked against the rest of the index on the same day.</dd></div>
         <div><dt>Data quality</dt><dd>Row checks count invalid OHLC bounds, negative volume and duplicate symbol-date keys in the quality mart.</dd></div>
