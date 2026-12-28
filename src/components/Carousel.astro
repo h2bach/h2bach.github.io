@@ -1,0 +1,56 @@
+---
+// Image carousel. `items`: [{ src, alt, title, caption, dark? }]. `compact` is the thumbnail version used on cards
+// (no captions; each picture links to `href`). Scrolling works without JavaScript; the script adds the buttons.
+const { items = [], label, compact = false, href = null } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const many = items.length > 1;
+---
+<div class:list={['carousel', { compact }]} role="region" aria-roledescription="carousel" aria-label={label} data-carousel>
+  <div class="carousel-view">
+    <ul class="carousel-track" tabindex={many && !compact ? 0 : undefined}>
+      {items.map((item, i) => <li class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`}>
+        <figure>
+          <a class:list={["stage", { dark: item.dark }]} href={compact ? href : `${base}${item.src}`} tabindex={compact ? -1 : undefined} target={compact ? undefined : '_blank'} rel={compact ? undefined : 'noopener'} title={compact ? undefined : 'Open full size'}>
+            <img src={`${base}${item.src}`} alt={item.alt} loading={i === 0 && !compact ? undefined : 'lazy'} decoding="async" />
+          </a>
+          {!compact && <figcaption><strong>{item.title}</strong> {item.caption}</figcaption>}
+        </figure>
+      </li>)}
+    </ul>
+    {many && <button class="carousel-btn prev" type="button" aria-label="Previous image" data-step="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>}
+    {many && <button class="carousel-btn next" type="button" aria-label="Next image" data-step="1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>}
+  </div>
+  {many && <div class="carousel-dots" hidden>{items.map((item, i) => <button type="button" data-go={i} aria-label={`Image ${i + 1}: ${item.title}`}><i></i></button>)}</div>}
+</div>
+
+<script>
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.carousel-track')!;
+    const slides = [...track.children] as HTMLElement[];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    if (slides.length < 2) return;
+    root.querySelectorAll<HTMLElement>('[hidden]').forEach((el) => { el.hidden = false; });
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => {
+      const n = (i + slides.length) % slides.length;
+      track.scrollTo({ left: n * track.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    const mark = () => {
+      const n = current();
+      dots.forEach((dot, i) => dot.toggleAttribute('aria-current', i === n));
+      slides.forEach((slide, i) => { slide.inert = i !== n; });
+    };
+    steps.forEach((button) => button.addEventListener('click', () => go(current() + Number(button.dataset.step))));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+    track.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      go(current() + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    let timer = 0;
+    track.addEventListener('scroll', () => { clearTimeout(timer); timer = window.setTimeout(mark, 80); }, { passive: true });
+    mark();
+  });
+</script>

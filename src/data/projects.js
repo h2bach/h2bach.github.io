@@ -1,21 +1,26 @@
 import lineageSvg from '../assets/bquant-lineage.svg?raw';
 import heartcareSvg from '../assets/heartcare-architecture.svg?raw';
 
-// Projects in display order. `image` is the illustration shown on cards and at the top of each case study;
-// while it is null, a plain colour panel with the project name is shown instead.
+// Projects in display order. `gallery` holds the images of the carousel, first one first; each has a short
+// title, a caption that says what the picture shows, and alt text for screen readers.
 export const projects = [
   {
     slug: 'heartcare', title: 'HeartCare AI', subtitle: 'A hospital information assistant that cites its sources',
     kind: 'LLM agent & retrieval', period: 'July 2026', role: 'Tech Lead · AI Lead · Core Engineer',
     tags: ['Go', 'Python', 'RAG', 'BGE-M3', 'MCP', 'React / TypeScript', 'Docker'],
     summary: 'A Vietnamese-language assistant for patients of Hanoi Heart Hospital. An LLM agent answers questions about services, prices, health-insurance (BHYT) coverage, procedures and doctor schedules, cites the passages it used, and refuses or redirects when evidence is missing or a question sounds like an emergency.',
-    image: 'figures/heartcare/demo-1.webp',
-    imageAlt: 'HeartCare AI chat answering a question about pacemaker implantation: the reference price, BHYT coverage note and the cited source row.',
-    shots: [
-      { src: 'figures/heartcare/demo-2.webp', alt: 'Answer to a report of severe chest pain telling the user to call 115 and giving no treatment advice.', caption: 'Emergency symptoms are routed to 115 with no medical advice.' },
-      { src: 'figures/heartcare/demo-3.webp', alt: 'Answer describing outpatient reception steps from the hospital procedure document.', caption: 'A procedure question, answered from the reception process document.' }
+    gallery: [
+      { src: 'figures/heartcare/demo-1.webp', title: 'Price and coverage, with the source row.',
+        alt: 'HeartCare AI chat answering a question about pacemaker implantation: the reference price, BHYT coverage note and the cited source row.',
+        caption: 'A patient asks whether insurance pays for a pacemaker and what it costs. The answer quotes the reference price and shows the row it came from.' },
+      { src: 'figures/heartcare/demo-2.webp', title: 'Emergency routing.',
+        alt: 'Answer to a report of severe chest pain telling the user to call 115 and giving no treatment advice.',
+        caption: 'Emergency symptoms are sent straight to 115, with no medical advice.' },
+      { src: 'figures/heartcare/demo-3.webp', title: 'Hospital procedure.',
+        alt: 'Answer describing outpatient reception steps from the hospital procedure document.',
+        caption: 'A question about outpatient reception, answered step by step from the hospital process document.' }
     ],
-    shotsNote: 'Screenshots from a local run of the repository’s retrieval-only demo mode, which answers from retrieved passages without calling an LLM. Sidebar cropped. The screenshot at the top shows a price and coverage question answered with its source row.',
+    galleryNote: 'Screenshots from a local run of the repository’s retrieval-only demo mode, which answers from retrieved passages without calling an LLM. Sidebar cropped.',
     facts: [['0.96', 'Recall@1 after reranking'], ['0.98', 'MRR@5'], ['16', 'MCP tools']],
     repository: 'https://github.com/h2bach/hospital-chatbot',
     glance: [
@@ -41,13 +46,18 @@ export const projects = [
     kind: 'Data engineering & agents', period: '2025 - present', role: 'Sole developer · personal project',
     tags: ['Python', 'SQL / dbt', 'DuckDB', 'LLM agents', 'Qiskit / QAOA'],
     summary: 'A Vietnamese stock-market research platform with deep-learning and LLM agent analytics on a tested market-data warehouse, and portfolio optimisation using QAOA.',
-    image: 'figures/bquant.webp',
-    imageAlt: 'Illustration of BQuant: market data flowing through a data warehouse into charts, AI agents and a portfolio.',
-    shots: [
-      { src: 'figures/bquant/data-quality.webp', alt: 'BQuant data quality page: a bar chart of flagged symbol-days by reason, with untraded days the most common.', caption: 'Data quality page: why some days are flagged and kept away from strategies.' },
-      { src: 'figures/bquant/index-chart.webp', alt: 'BQuant market page: one year of VN-Index candles with 50 and 200 session averages and a colour strip marking the trend.', caption: 'Market page: VN-Index with moving averages and a strip that marks the trend of each session.' }
+    gallery: [
+      { src: 'figures/bquant.webp', title: 'How BQuant fits together.',
+        alt: 'Illustration of BQuant: market data flowing through a data warehouse into charts, AI agents and a portfolio.',
+        caption: 'Market data flows through a tested warehouse into analytics and AI agents, then into portfolio optimisation. Illustration.' },
+      { src: 'figures/bquant/index-chart.webp', dark: true, title: 'Market page.',
+        alt: 'BQuant market page: one year of VN-Index candles with 50 and 200 session averages and a colour strip marking the trend.',
+        caption: 'One year of the VN-Index with 50 and 200 session averages. The strip below the chart marks the trend of each session.' },
+      { src: 'figures/bquant/data-quality.webp', dark: true, title: 'Data quality page.',
+        alt: 'BQuant data quality page: a bar chart of flagged symbol-days by reason, with untraded days the most common.',
+        caption: 'Why some days are flagged and kept away from strategies. Most are days without trading.' }
     ],
-    shotsNote: 'Two screens from the running app, taken on 28 December 2026. Signals and ticker-level results are left out on purpose.',
+    galleryNote: 'App screens taken on 28 December 2026. Signals and ticker-level results are left out on purpose.',
     facts: [['99.94%', 'VN30 rows passing checks'], ['71%', 'QAOA solves at the exact optimum']],
     repository: 'https://github.com/h2bach/BQuant',
     report: 'projects/bquant/report/',
@@ -75,8 +85,21 @@ export const projects = [
     kind: 'Deep learning research', period: 'June 2024 - present', role: 'First author · model design and evaluation',
     tags: ['PyTorch', 'BiLSTM', 'Cross-attention', 'Mixture-of-Experts', 'Bioinformatics'],
     summary: 'Research on peptide-HLA prediction that combines sequence representations and several expert groups, published at ICCBB 2025 (ACM).',
-    image: 'figures/mhpe.webp',
-    imageAlt: 'First page of the MHPE paper at ICCBB 2025, showing the title, authors and abstract.',
+    gallery: [
+      { src: 'figures/mhpe.webp', title: 'The paper.',
+        alt: 'First page of the MHPE paper at ICCBB 2025, showing the title, authors and abstract.',
+        caption: 'First page of the MHPE paper, published at ACM ICCBB 2025.' },
+      { src: 'figures/mhpe/architecture.webp', title: 'Model architecture.',
+        alt: 'MHPE architecture diagram: HLA and peptide sequences pass through BLOSUM62 encoding, Bi-LSTM and cross-attention, are concatenated, go to three experts and a softmax gate network, and give a binding prediction.',
+        caption: 'HLA and peptide sequences are encoded, linked by cross-attention, then passed to three experts: binding affinity, antigen processing and presentation. A gate weights their outputs.' },
+      { src: 'figures/mhpe/results.webp', title: 'Accuracy and AUC-ROC.',
+        alt: 'Two bar charts comparing a single model with MHPE. Multi-allelic: accuracy 97.6% and 98.9%, AUC-ROC 75.2% and 71.8%. Mono-allelic: accuracy 97.5% and 98.9%, AUC-ROC 85.6% and 79.7%.',
+        caption: 'Against a single model, MHPE raises accuracy to 98.9% on both benchmark sets while AUC-ROC falls, a trade-off the paper discusses.' },
+      { src: 'figures/mhpe/gate-weights.webp', title: 'What the gate listens to.',
+        alt: 'Bar charts of average gate weights for twelve experts on the multi-allelic and mono-allelic sets; antigen-processing expert AP-1 has the largest weight in both, 0.163 and 0.133.',
+        caption: 'Average weight given to each expert. One antigen-processing expert (AP-1) leads on both sets.' }
+    ],
+    galleryNote: 'Figures from the ICCBB 2025 paper by Bach Huu Hoang and Thanh Hai Dang.',
     facts: [['ICCBB 2025', 'ACM publication'], ['5-fold', 'grouped validation']], repository: null, publication: 'https://doi.org/10.1145/3789938.3789948',
     question: 'How can a model combine different biological signals when predicting peptide-HLA interactions for neoantigen candidate prioritisation?',
     contribution: 'Designed and implemented a Mixture-of-Experts framework in PyTorch that combines sequence encoding, recurrent modelling and peptide-HLA cross-attention, and evaluated it with grouped five-fold validation and ablations.',
@@ -92,8 +115,24 @@ export const projects = [
     kind: 'Scientific data platform', period: 'May 2025 - June 2026', role: 'Platform extension and integration · Project CN.3780, Ministry of Science and Technology',
     tags: ['Node.js', 'MongoDB', 'Elasticsearch', 'BLAST', 'IQ-TREE'],
     summary: 'Extension of an existing biodiversity platform that connects structured species data, genetic-sequence search and phylogenetic analysis for conservation research.',
-    image: null, // drop an illustration in public/figures/ and set e.g. 'figures/biodiversity.webp'
-    imageAlt: 'Illustration of BiodiversityVN: species records and DNA sequences turning into a phylogenetic tree.',
+    gallery: [
+      { src: 'figures/biodiversity/home.webp', title: 'Home page.',
+        alt: 'Biodiversity Vietnam home page with a short introduction in Vietnamese and two buttons: search by DNA and search species information.',
+        caption: 'The platform opens on two routes: search by DNA sequence or search by species.' },
+      { src: 'figures/biodiversity/dna-search.webp', title: 'DNA search.',
+        alt: 'DNA search form with a sample name, the Cytochrome B gene selected, a pasted sequence, and BLAST and IQ-TREE buttons.',
+        caption: 'Paste a sequence or upload a FASTA file, choose the gene, then run BLAST or build a tree.' },
+      { src: 'figures/biodiversity/blast.webp', title: 'BLAST match.',
+        alt: 'BLAST result for accession KJ425277, Muntiacus truongsonensis, with 99.65% identity and the base-by-base alignment.',
+        caption: 'The closest record is the Annamite muntjac (Muntiacus truongsonensis), at 99.65% identity, with the full alignment.' },
+      { src: 'figures/biodiversity/tree.webp', title: 'Phylogenetic tree.',
+        alt: 'Phylogenetic tree with four leaves; the query sequence sits next to KJ425277, apart from KJ425282 and KJ425284.',
+        caption: 'MUSCLE aligns the matches and IQ-TREE infers the tree. The query sits beside the Annamite muntjac, apart from the other two muntjacs.' },
+      { src: 'figures/biodiversity/species-search.webp', title: 'Species search.',
+        alt: 'Species search results for the Vietnamese word voọc, listing four langur and snub-nosed monkey species.',
+        caption: 'A search for “voọc” (langur) returns matching species by Vietnamese, English and scientific name.' }
+    ],
+    galleryNote: 'Screens from a local run on 28 December 2026 with the species records in the repository. The query is a reference sequence already held in the database, used as a test sample.',
     facts: [], repository: 'https://github.com/h2bach/dnatracker_clone',
     question: 'How can researchers search species records and move from genetic sequences to a phylogenetic tree within one platform?',
     contribution: 'Refactored and extended an existing Node.js/AngularJS platform for a new database and a phylogenetic-inference workflow, connecting species records with search and analysis tools.',
@@ -155,7 +194,20 @@ export const teaching = {
   materials: [
     {
       title: 'Probability and Statistics labs (UET.MAT1052)', place: 'VNU-UET · 2026', lang: 'Vietnamese',
-      image: 'figures/teaching/mat1052-labs.webp', imageAlt: 'Four charts from the labs: a penguin scatter plot, violin plots by species, a binomial tail region and training versus validation error.',
+      gallery: [
+        { src: 'figures/teaching/lab-scatter.webp', title: 'Lab 1: three penguin species.',
+          alt: 'Scatter plot of penguin bill length against bill depth, coloured by species: Adelie, Chinstrap and Gentoo.',
+          caption: 'Bill length against bill depth separates the species, a pattern that one overall trend line would hide.' },
+        { src: 'figures/teaching/lab-violin.webp', title: 'Lab 1: comparing groups.',
+          alt: 'Violin plots with box plots inside for bill length in Adelie, Chinstrap and Gentoo penguins.',
+          caption: 'A violin shows the shape of the data and the box inside shows median and quartiles.' },
+        { src: 'figures/teaching/lab-binomial.webp', title: 'Lab 10: hypothesis testing.',
+          alt: 'Binomial distribution centred on 50 with the right tail from 62 upwards highlighted.',
+          caption: 'The highlighted tail is the chance of a result of 62 or more if the null hypothesis is true.' },
+        { src: 'figures/teaching/lab-overfitting.webp', title: 'Lab 15: overfitting.',
+          alt: 'Line chart on a log scale: training error keeps falling with polynomial degree while validation error rises sharply after degree 8.',
+          caption: 'Training error keeps falling as the polynomial grows, while validation error shoots up after degree 8.' }
+      ],
       text: 'A full semester of Jupyter labs for the course: 14 weekly notebooks plus a supplementary lab, each opening with a concrete question, from summarising data and conditional probability to bootstrap, hypothesis tests, causal effects, regression and logistic models. Every lab opens in Google Colab and comes in two plotting versions (Plotnine, and Matplotlib with Plotly).',
       facts: [['14', 'weekly labs'], ['24', 'datasets'], ['2', 'plotting versions']],
       note: 'Content follows the UET.MAT1052 syllabus and course materials translated by lecturers of the Faculty of IT, VNU-UET; the topic order draws on UC Berkeley’s Stat 20.',
@@ -163,7 +215,7 @@ export const teaching = {
     },
     {
       title: 'AI for Beginners', place: 'Short course · Sep - Oct 2026', lang: 'Vietnamese',
-      image: null, imageAlt: '',
+      gallery: [],
       text: 'A weekly course on machine-learning fundamentals for beginners, with slides, teaching scripts, homework and a student hub, from first models to neural networks.',
       facts: [],
       links: []
