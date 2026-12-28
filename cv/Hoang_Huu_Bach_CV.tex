@@ -19,7 +19,9 @@
 \makeatletter
 \patchcmd{\makehead}{\setlength{\makeheaddetailswidth}{0.8\textwidth}}{\setlength{\makeheaddetailswidth}{\textwidth}}{}{\errmessage{header width patch failed}}
 \patchcmd{\makehead}{\flushmakeheaddetails\@firstmakeheaddetailselementtrue\\}{}{}{\errmessage{header line patch failed}}
-\renewcommand*{\makeheaddetailssymbol}{\hspace{.7em}{\rmfamily\textbullet}\hspace{.7em}}
+\patchcmd{\makehead}{\\\addressfont}{\\[2.6mm]\small\addressfont}{}{\errmessage{header spacing patch failed}}
+\renewcommand*{\addressfont}{\small\mdseries\upshape}
+\renewcommand*{\makeheaddetailssymbol}{\hspace{1.15em}{\rmfamily\textbullet}\hspace{1.15em}}
 \makeatother
 \AtBeginDocument{\hypersetup{pdftitle={Hoang Huu Bach - Applied AI \& ML}}}
 \begin{document}
