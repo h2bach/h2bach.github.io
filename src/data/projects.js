@@ -141,10 +141,12 @@ export const publications = [
 ];
 
 export const skills = [
-  ['LLM systems', 'Retrieval (BM25, BGE-M3, reranking), tool calling, MCP, validated citations, provider failover, retrieval evaluation'],
-  ['Machine learning', 'PyTorch, sequence models (BiLSTM, GRU), attention, Mixture-of-Experts, LightGBM, ablations, holdout discipline'],
+  ['Deep learning', 'PyTorch, representation learning, BERT, fastText and word2vec embeddings, BiLSTM, GRU, cross-attention, Mixture-of-Experts'],
+  ['Retrieval and search', 'Vector retrieval, Elasticsearch, BM25, BGE-M3, reranking, retrieval evaluation'],
+  ['LLM systems', 'RAG, tool calling, MCP, validated citations, provider failover'],
+  ['Machine learning', 'LightGBM, ridge regression, grouped cross-validation, ablations, holdout discipline'],
   ['Data', 'Python, SQL, dbt, DuckDB, Parquet, BigQuery target, data tests'],
-  ['Software', 'Go, Python, TypeScript/React, Node.js, FastAPI, Docker Compose, Git, Linux deployment']
+  ['Software', 'Go, Python, TypeScript/React, Node.js, FastAPI, MongoDB, Docker Compose, Git, Linux deployment']
 ];
 
 // Teaching: courses taught and open course materials.
