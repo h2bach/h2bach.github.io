@@ -19,7 +19,7 @@
 \makecvtitle
 \vspace{-6mm}
 \section{Summary}
-\cvitem{}{AI engineer (M.Sc.) and university lecturer with 3+ years of research in NLP, cancer genomics and quantum optimisation, now building RAG systems and LLM agents. Built HeartCare AI, a hospital assistant that cites its sources, and raised retrieval Recall@1 from 0.79 to 0.96 with hybrid search and reranking. Built BQuant, a stock-market platform with LLM agents and 179,260 symbol-days of tested data. Three first-author papers.}
+\cvitem{}{AI engineer (M.Sc.) and university lecturer with 3+ years of research in NLP, cancer genomics and quantum optimisation, now building RAG systems and LLM agents. Built HeartCare AI, a hospital assistant that cites its sources, and raised retrieval Recall@1 from 0.79 to 0.96 with hybrid search and reranking. Built BQuant, a stock-market platform with LLM agents on multi-year, tested market data. Three first-author papers.}
 
 \section{Technical skills}
 \cvitem{Deep learning}{PyTorch, representation learning, BERT, fastText and word2vec embeddings, BiLSTM, GRU, cross-attention, Mixture-of-Experts and gating}
@@ -33,14 +33,14 @@
 \cventry{Jul 2026}{Tech Lead · AI Lead · Core Engineer}{HeartCare AI - hospital information assistant}{github.com/h2bach/hospital-chatbot}{}{%
 \begin{itemize}
 \item Conceived a Vietnamese assistant for patients of Hanoi Heart Hospital that answers questions on services, prices, BHYT coverage, procedures and doctor schedules, cites its sources, and redirects emergencies to 115.
-\item Built the retrieval-to-citation path: a BHYT index that keeps each covered service linked to its legal basis (12,757 chunks from 3 sources, 19 legal documents), evidence retrieval over MCP, numbered citations checked against recorded tool results, and a ``view context'' API in the Go agent.
+\item Built the retrieval-to-citation path: a BHYT index that keeps each covered service linked to its legal basis (multi-source corpus with multiple legal documents), evidence retrieval over MCP, numbered citations checked against recorded tool results, and a ``view context'' API in the Go agent.
 \item Evaluated retrieval on a 28-question golden set: hybrid BM25 + BGE-M3 with reranking raised Recall@1 from 0.79 to 0.96 (MRR@5 0.98); measured per source, since reranking hurt one process/price subset.
 \item Wrote the synthetic hospital dataset and the data-service REST API and schema; packaged four services with Docker Compose, with Go, pytest and Vitest suites; runs on a Linux server as a research demo.
 \end{itemize}}
 \cventry{2025 - now}{Personal project}{BQuant - market data, LLM agents \& portfolio optimisation}{github.com/h2bach/BQuant}{}{%
 \begin{itemize}
-\item Python ETL into DuckDB and Parquet: 179,260 symbol-days from 2015 to 2026 for all 67 tickers that have been in VN30, delisted names included; 99.94\% of VN30 rows pass point-in-time quality checks.
-\item 16 dbt models (5 staging, 6 intermediate, 5 marts) guarded by 79 data tests; latest public build 95/95 nodes passing; same models run on DuckDB or BigQuery.
+\item Python ETL into DuckDB and Parquet: multi-year daily data for every ticker that has been in VN30, delisted names included; 99.94\% of VN30 rows pass point-in-time quality checks.
+\item Layered dbt models (staging, intermediate, marts) guarded by automated data tests, all passing in the latest public build; same models run on DuckDB or BigQuery.
 \item Custom Python LLM agents for market, symbol and risk analysis; backtests with fees, tax, T+2.5 settlement, price limits and a locked 12-month holdout, comparing GRU, LightGBM and ridge ranking with classical allocation.
 \item QUBO asset selection solved with simulated QAOA (Qiskit) and graded against exact enumeration: optimum found in 71\% of 96 solves. Deployed as a five-section web app.
 \end{itemize}}
