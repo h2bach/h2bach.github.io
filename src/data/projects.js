@@ -38,7 +38,7 @@ export const projects = [
   },
   {
     slug: 'bquant', title: 'BQuant', subtitle: 'Market data, LLM agents and portfolio optimisation for VN30',
-    kind: 'Data engineering & agents', period: '2025–present', role: 'Sole developer · personal project',
+    kind: 'Data engineering & agents', period: '2025 - present', role: 'Sole developer · personal project',
     tags: ['Python', 'SQL / dbt', 'DuckDB', 'LLM agents', 'Qiskit / QAOA'],
     summary: 'A Vietnamese equity research platform that combines a tested market-data warehouse, quantitative signals, custom LLM agents and a QAOA-based portfolio optimisation prototype.',
     image: 'figures/bquant.webp',
@@ -72,24 +72,24 @@ export const projects = [
   },
   {
     slug: 'neoantigen', title: 'MHPE', subtitle: 'Neoantigen prediction with a Mixture-of-Experts model',
-    kind: 'Deep learning research', period: 'June 2024–present', role: 'First author · model design and evaluation',
+    kind: 'Deep learning research', period: 'June 2024 - present', role: 'First author · model design and evaluation',
     tags: ['PyTorch', 'BiLSTM', 'Cross-attention', 'Mixture-of-Experts', 'Bioinformatics'],
-    summary: 'Research on peptide–HLA prediction that combines sequence representations and several expert groups, published at ICCBB 2025 (ACM).',
+    summary: 'Research on peptide-HLA prediction that combines sequence representations and several expert groups, published at ICCBB 2025 (ACM).',
     image: 'figures/mhpe.webp',
     imageAlt: 'First page of the MHPE paper at ICCBB 2025, showing the title, authors and abstract.',
     facts: [['ICCBB 2025', 'ACM publication'], ['5-fold', 'grouped validation']], repository: null, publication: 'https://doi.org/10.1145/3789938.3789948',
-    question: 'How can a model combine different biological signals when predicting peptide–HLA interactions for neoantigen candidate prioritisation?',
-    contribution: 'Designed and implemented a Mixture-of-Experts framework in PyTorch that combines sequence encoding, recurrent modelling and peptide–HLA cross-attention, and evaluated it with grouped five-fold validation and ablations.',
+    question: 'How can a model combine different biological signals when predicting peptide-HLA interactions for neoantigen candidate prioritisation?',
+    contribution: 'Designed and implemented a Mixture-of-Experts framework in PyTorch that combines sequence encoding, recurrent modelling and peptide-HLA cross-attention, and evaluated it with grouped five-fold validation and ablations.',
     sections: [
-      { heading: 'Biologically informed inputs', text: 'Peptide and HLA sequences are encoded with BLOSUM62, which brings amino-acid similarity into the model and gives it a starting point for learning peptide–HLA relationships.' },
-      { heading: 'Sequence modelling and cross-attention', text: 'BiLSTM encoders model sequence context. Peptide–HLA cross-attention links the two inputs, so the prediction considers their relationship instead of treating them as isolated sequences.' },
+      { heading: 'Biologically informed inputs', text: 'Peptide and HLA sequences are encoded with BLOSUM62, which brings amino-acid similarity into the model and gives it a starting point for learning peptide-HLA relationships.' },
+      { heading: 'Sequence modelling and cross-attention', text: 'BiLSTM encoders model sequence context. Peptide-HLA cross-attention links the two inputs, so the prediction considers their relationship instead of treating them as isolated sequences.' },
       { heading: 'Expert groups and gating', text: 'Several expert groups each contribute a prediction or representation; a gating network learns how to weight them for the final output.' },
       { heading: 'Evaluation', text: 'Accuracy and ROC-AUC were reported at ICCBB 2025. Continuing ablation work examines how each expert group contributes.', bullets: ['Grouped five-fold validation to test generalisation.', 'Ablations that remove individual signals and experts.'] }
     ]
   },
   {
     slug: 'biodiversity', title: 'BiodiversityVN', subtitle: 'From species records to phylogenetic trees',
-    kind: 'Scientific data platform', period: 'May 2025–June 2026', role: 'Platform extension and integration',
+    kind: 'Scientific data platform', period: 'May 2025 - June 2026', role: 'Platform extension and integration',
     tags: ['Node.js', 'MongoDB', 'Elasticsearch', 'BLAST', 'IQ-TREE'],
     summary: 'Extension of an existing biodiversity platform that connects structured species data, genetic-sequence search and phylogenetic analysis for conservation research.',
     image: null, // drop an illustration in public/figures/ and set e.g. 'figures/biodiversity.webp'
@@ -106,28 +106,28 @@ export const projects = [
 ];
 
 export const experience = [
-  { date: 'Oct 2026–now', title: 'Lecturer', company: 'PTIT · Faculty of Information Technology 1', points: [
+  { date: 'Oct 2026 - now', title: 'Lecturer', company: 'PTIT · Faculty of Information Technology 1', points: [
     'Teach in the Department of Software Engineering.',
     'Research machine learning for cancer genomics, natural language processing, and model optimisation and quantisation.'
   ] },
-  { date: 'Aug 2023–Sep 2026', title: 'Researcher & TA', company: 'VNU University of Engineering and Technology', points: [
+  { date: 'Aug 2023 - Sep 2026', title: 'Researcher & TA', company: 'VNU University of Engineering and Technology', points: [
     'Cancer genomics: deep learning for neoantigen prediction and discovery (ACM ICCBB 2025).',
     'Quantum optimisation: QUBO formulations, applied to maximum parsimony phylogenetic trees (Springer FDSE 2024).',
     'Natural language processing research.',
     'Teaching assistant for programming, data structures and algorithms, computational thinking, and probability and statistics.'
   ] },
-  { date: 'Feb–Aug 2024', title: 'Data crawling collaborator', company: 'LEXENGINE', points: [
+  { date: 'Feb - Aug 2024', title: 'Data crawling collaborator', company: 'LEXENGINE', points: [
     'Collected Vietnamese legal documents for the LEXCentra retrieval system.',
     'Organised the corpus with word2vec-based classification.'
   ] },
-  { date: 'Oct 2023–Feb 2024', title: 'Data operations intern', company: 'Singapore-based hedge fund', points: [
+  { date: 'Oct 2023 - Feb 2024', title: 'Data operations intern', company: 'Singapore-based hedge fund', points: [
     'Prepared datasets for researchers with Python and SQL.',
     'Built Plotly and Tableau charts and deployed a Dash dashboard for research outputs.'
   ] },
-  { date: 'Jun–Nov 2023', title: 'Technical support specialist', company: 'Synodus JSC', points: [
+  { date: 'Jun - Nov 2023', title: 'Technical support specialist', company: 'Synodus JSC', points: [
     'Reproduced platform issues for users and escalated them to developers.'
   ] },
-  { date: 'May–Sep 2022', title: 'AI engineer intern', company: 'GHTK Tech · NLP department', points: [
+  { date: 'May - Sep 2022', title: 'AI engineer intern', company: 'GHTK Tech · NLP department', points: [
     'Used fastText for Vietnamese address retrieval and search suggestions.',
     'Optimised lookups to run about 300× as fast as Elasticsearch full-text search alone.'
   ] }
@@ -162,7 +162,7 @@ export const teaching = {
       links: [['Course repository', 'https://github.com/h2bach/UET.MAT1052-Labs-Materials'], ['Open week 1 in Colab', 'https://colab.research.google.com/github/h2bach/UET.MAT1052-Labs-Materials/blob/main/W1_CauHoiVaDuLieu.ipynb']]
     },
     {
-      title: 'AI for Beginners', place: 'Short course · Sep–Oct 2026', lang: 'Vietnamese',
+      title: 'AI for Beginners', place: 'Short course · Sep - Oct 2026', lang: 'Vietnamese',
       image: null, imageAlt: '',
       text: 'A weekly course on machine-learning fundamentals for beginners, with slides, teaching scripts, homework and a student hub, from first models to neural networks.',
       facts: [],
@@ -171,6 +171,6 @@ export const teaching = {
   ],
   courses: [
     ['PTIT · since Oct 2026', 'Lecturer, Department of Software Engineering, Faculty of Information Technology 1'],
-    ['VNU-UET · 2023–2026', 'INT1008 Introduction to Programming · INT2210 Data Structures and Algorithms · COM1050 Computational Thinking · MAT1052 / MAT1101 Probability and Statistics']
+    ['VNU-UET · 2023 - 2026', 'INT1008 Introduction to Programming · INT2210 Data Structures and Algorithms · COM1050 Computational Thinking · MAT1052 / MAT1101 Probability and Statistics']
   ]
 };
