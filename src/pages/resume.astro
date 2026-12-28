@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL;
   <section class="wrap resume-grid">
     <div>
       <h2 style="margin-bottom:20px">Experience</h2>
-      <ul class="rows">{experience.map(item => <li><span class="side">{item.date}</span><div><h3>{item.title} <span>· {item.company}</span></h3><p>{item.text}</p></div></li>)}</ul>
+      <ul class="rows">{experience.map(item => <li><span class="side">{item.date}</span><div><h3>{item.title} <span>· {item.company}</span></h3><ul class="points">{item.points.map(point => <li>{point}</li>)}</ul></div></li>)}</ul>
     </div>
     <ul class="facts-list" aria-label="Contact and details">
       <li><span>Email</span><a href="mailto:bachhh@ptit.edu.vn">bachhh@ptit.edu.vn</a></li>

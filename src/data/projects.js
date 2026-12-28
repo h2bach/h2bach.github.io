@@ -106,12 +106,31 @@ export const projects = [
 ];
 
 export const experience = [
-  { date: 'Oct 2026–now', title: 'Lecturer', company: 'PTIT · Faculty of Information Technology 1', text: 'Department of Software Engineering. Research in machine learning for cancer genomics, natural language processing, and model optimisation and quantisation.' },
-  { date: 'Aug 2023–Sep 2026', title: 'Research and teaching assistant', company: 'VNU University of Engineering and Technology', text: 'Deep learning for neoantigen discovery. Taught programming, data structures and algorithms, computational thinking, and probability and statistics.' },
-  { date: 'Feb–Aug 2024', title: 'Data crawling collaborator', company: 'LEXENGINE', text: 'Collected Vietnamese legal documents for the LEXCentra retrieval system and organised the corpus with word2vec-based classification.' },
-  { date: 'Oct 2023–Feb 2024', title: 'Data operations intern', company: 'Singapore-based hedge fund', text: 'Prepared datasets for researchers with Python and SQL, built Plotly and Tableau charts, and deployed a Dash dashboard for research outputs.' },
-  { date: 'Jun–Nov 2023', title: 'Technical support specialist', company: 'Synodus JSC', text: 'Reproduced platform issues for users and escalated them to developers.' },
-  { date: 'May–Sep 2022', title: 'AI engineer intern', company: 'GHTK Tech · NLP department', text: 'Used fastText for Vietnamese address retrieval and search suggestions; the optimised lookups ran about 300× as fast as Elasticsearch full-text search alone.' }
+  { date: 'Oct 2026–now', title: 'Lecturer', company: 'PTIT · Faculty of Information Technology 1', points: [
+    'Teach in the Department of Software Engineering.',
+    'Research machine learning for cancer genomics, natural language processing, and model optimisation and quantisation.'
+  ] },
+  { date: 'Aug 2023–Sep 2026', title: 'Researcher & TA', company: 'VNU University of Engineering and Technology', points: [
+    'Cancer genomics: deep learning for neoantigen prediction and discovery (ACM ICCBB 2025).',
+    'Quantum optimisation: QUBO formulations, applied to maximum parsimony phylogenetic trees (Springer FDSE 2024).',
+    'Natural language processing research.',
+    'Teaching assistant for programming, data structures and algorithms, computational thinking, and probability and statistics.'
+  ] },
+  { date: 'Feb–Aug 2024', title: 'Data crawling collaborator', company: 'LEXENGINE', points: [
+    'Collected Vietnamese legal documents for the LEXCentra retrieval system.',
+    'Organised the corpus with word2vec-based classification.'
+  ] },
+  { date: 'Oct 2023–Feb 2024', title: 'Data operations intern', company: 'Singapore-based hedge fund', points: [
+    'Prepared datasets for researchers with Python and SQL.',
+    'Built Plotly and Tableau charts and deployed a Dash dashboard for research outputs.'
+  ] },
+  { date: 'Jun–Nov 2023', title: 'Technical support specialist', company: 'Synodus JSC', points: [
+    'Reproduced platform issues for users and escalated them to developers.'
+  ] },
+  { date: 'May–Sep 2022', title: 'AI engineer intern', company: 'GHTK Tech · NLP department', points: [
+    'Used fastText for Vietnamese address retrieval and search suggestions.',
+    'Optimised lookups to run about 300× as fast as Elasticsearch full-text search alone.'
+  ] }
 ];
 
 export const publications = [

@@ -55,6 +55,7 @@ body { overflow-x: clip; }
 .helix .left { left: max(-120px, calc(50vw - 780px)); transform: rotate(9deg) scale(.8); transform-origin: 50% 60vh; }
 .helix .drift { animation: helix 60s linear infinite; }
 @keyframes helix { to { transform: translateY(calc(-1 * var(--turn))); } }
+@media (max-width: 1320px) { .helix .left { display: none; } .helix .right { right: -118px; transform: none; } }
 .wrap { width: min(var(--wide), calc(100% - 40px)); margin-inline: auto; }
 .skip { position: absolute; left: 16px; top: -100px; background: #fff; padding: 10px 14px; z-index: 20; }
 .skip:focus { top: 10px; }
@@ -127,11 +128,14 @@ body { overflow-x: clip; }
 
 /* Row lists: experience, publications */
 .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.rows li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 28px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.rows > li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 28px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .rows .side { color: var(--muted); font-size: .9375rem; }
 .rows h3 { color: var(--ink); font-size: 1.02rem; font-weight: 600; letter-spacing: 0; line-height: 1.45; }
 .rows h3 span { color: var(--muted); font-weight: 400; }
 .rows p { color: var(--muted); margin: 4px 0 0; font-size: .9375rem; }
+.rows .points { list-style: disc; margin: 6px 0 0; padding-left: 1.1em; color: var(--muted); font-size: .9375rem; }
+.rows .points li { margin-top: 3px; }
+.rows .points li::marker { color: var(--ink); }
 .rows a { text-decoration: none; }
 .rows a:hover { text-decoration: underline; }
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; margin: 0; }
@@ -223,7 +227,7 @@ figcaption { color: var(--faint); font-size: .8125rem; margin-top: 10px; }
   .frame.wide { aspect-ratio: 16 / 10; }
   .header { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 0 4px; }
   .intro { padding-top: 40px; }
-  .rows li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rows > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .section { padding-top: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
