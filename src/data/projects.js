@@ -114,7 +114,7 @@ export const experience = [
     'Cancer genomics: deep learning for neoantigen prediction and discovery (ACM ICCBB 2025).',
     'Quantum optimisation: QUBO formulations, applied to maximum parsimony phylogenetic trees (Springer FDSE 2024).',
     'Natural language processing research.',
-    'Teaching assistant for programming, data structures and algorithms, computational thinking, and probability and statistics.'
+    'Teaching: Introduction to Programming (Practice), Data Structures and Algorithms (Practice), Computational Thinking (Practice), and Probability and Statistics.'
   ] },
   { date: 'Feb - Aug 2024', title: 'Data crawling collaborator', company: 'LEXENGINE', points: [
     'Collected Vietnamese legal documents for the LEXCentra retrieval system.',
@@ -171,6 +171,6 @@ export const teaching = {
   ],
   courses: [
     ['PTIT · since Oct 2026', 'Lecturer, Department of Software Engineering, Faculty of Information Technology 1'],
-    ['VNU-UET · 2023 - 2026', 'INT1008 Introduction to Programming · INT2210 Data Structures and Algorithms · COM1050 Computational Thinking · MAT1052 / MAT1101 Probability and Statistics']
+    ['VNU-UET · 2023 - 2026', 'INT1008 Introduction to Programming (Practice) · INT2210 Data Structures and Algorithms (Practice) · COM1050 Computational Thinking (Practice) · MAT1052 / MAT1101 Probability and Statistics']
   ]
 };
