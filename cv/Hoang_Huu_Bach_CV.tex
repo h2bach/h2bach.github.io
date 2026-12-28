@@ -7,7 +7,10 @@
 \setmainfont{Latin Modern Sans}
 \setsansfont{Latin Modern Sans}
 \renewcommand{\familydefault}{\sfdefault}
-\definecolor{color1}{HTML}{2350D8}
+% All text in black.
+\definecolor{color0}{HTML}{000000}
+\definecolor{color1}{HTML}{000000}
+\definecolor{color2}{HTML}{000000}
 \name{Hoang Huu}{Bach}
 \title{Applied AI \& ML}
 \address{Hanoi, Vietnam}{}{}
@@ -20,6 +23,7 @@
 \patchcmd{\makehead}{\setlength{\makeheaddetailswidth}{0.8\textwidth}}{\setlength{\makeheaddetailswidth}{\textwidth}}{}{\errmessage{header width patch failed}}
 \patchcmd{\makehead}{\flushmakeheaddetails\@firstmakeheaddetailselementtrue\\}{}{}{\errmessage{header line patch failed}}
 \patchcmd{\makehead}{\\\addressfont}{\\[2.6mm]\small\addressfont}{}{\errmessage{header spacing patch failed}}
+\renewcommand*{\titlestyle}[1]{{\titlefont\textcolor{black}{#1}}}
 \renewcommand*{\addressfont}{\small\mdseries\upshape}
 \renewcommand*{\makeheaddetailssymbol}{\hspace{1.15em}{\rmfamily\textbullet}\hspace{1.15em}}
 \makeatother
