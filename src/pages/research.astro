@@ -7,13 +7,13 @@ const base = import.meta.env.BASE_URL;
   <section class="wrap page-intro"><h1>Research</h1><p>Deep learning for biological sequences, quantum and heuristic optimisation, and anomaly detection. Four peer-reviewed papers, three of them as first author (ACM ICCBB 2025, Springer FDSE 2024, ICAART 2023).</p></section>
   <section class="wrap section" style="padding-top:48px" aria-labelledby="pubs">
     <div class="section-head"><h2 id="pubs">Publications</h2></div>
-    <ul class="rows">{publications.map(item => <li><span class="side">{item.venue}</span><div><h3><a href={item.url}>{item.title}</a></h3></div></li>)}</ul>
+    <ul class="rows">{publications.map(item => <li><span class="side">{item.venue}</span><div><h3><a href={item.url}>{item.title}</a></h3><p>{item.authors}</p><p>{item.detail}</p><p>DOI: <a href={item.url}>{item.doi}</a></p></div></li>)}</ul>
   </section>
   <section class="wrap section" aria-labelledby="edu">
     <div class="section-head"><h2 id="edu">Education</h2></div>
     <ul class="rows">
       <li><span class="side">2024 - 2026</span><div><h3>M.Sc. Computer Science <span>· VNU University of Engineering and Technology</span></h3><p>Thesis: <em>Research on Deep Learning Models for Neoantigen Discovery</em>. The model is described in the <a href={`${base}projects/neoantigen/`}>MHPE case study</a>.</p></div></li>
-      <li><span class="side">2019 - 2023</span><div><h3>B.Sc. Computer Science, Honors Program <span>· VNU-UET</span></h3><p>Thesis: <em>Somatic Mutation Calling from NGS Data</em> (9.7/10, A+), with the 2023 excellent thesis defense certificate.</p><p>Coursework: Calculus 2, Discrete Mathematics, Scientific Socialism, Software Engineering, Machine Learning, Advanced Topics in Computer Science, Software Project Management.</p></div></li>
+      <li><span class="side">2019 - 2023</span><div><h3>B.Sc. Computer Science, Honors Program <span>· VNU-UET</span></h3><p>Thesis: <em>Calling Somatic Mutations from Genomics Next-Generation Sequencing Data</em> (9.7/10, A+), with the 2023 excellent thesis defense certificate.</p><p>Coursework: Calculus 2, Discrete Mathematics, Scientific Socialism, Software Engineering, Machine Learning, Advanced Topics in Computer Science, Software Project Management.</p></div></li>
     </ul>
   </section>
 </Layout>

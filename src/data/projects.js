@@ -134,10 +134,10 @@ export const experience = [
 ];
 
 export const publications = [
-  { title: 'Neo-antigen prediction using Mixture of Experts for HLA-peptides interactions with multi-factors incorporated', venue: 'ICCBB 2025 · ACM', url: 'https://doi.org/10.1145/3789938.3789948' },
-  { title: 'Quantum Approach for Constructing Phylogenetic Maximum Parsimony Tree', venue: 'FDSE 2024 · Springer', url: 'https://doi.org/10.1007/978-981-96-0437-1_12' },
-  { title: 'An Empirical Heuristic Algorithm for Solving the Student-Project Allocation Problem with Ties', venue: 'ICAART 2023', url: 'https://doi.org/10.5220/0011731800003393' },
-  { title: 'An Improved Reverse Distillation Model for Unsupervised Anomaly Detection', venue: 'IMCOM 2023 · IEEE', url: 'https://doi.org/10.1109/IMCOM56909.2023.10035610' }
+  { title: 'Neo-antigen prediction using Mixture of Experts for HLA-peptides interactions with multi-factors incorporated', venue: 'ICCBB 2025 · ACM', url: 'https://doi.org/10.1145/3789938.3789948', authors: 'Bach Huu Hoang, Thanh Hai Dang', detail: '2025 9th International Conference on Computational Biology and Bioinformatics (ICCBB 2025), Tokyo, Japan, pp. 76-81. ACM, 2025', doi: '10.1145/3789938.3789948' },
+  { title: 'Quantum Approach for Constructing Phylogenetic Maximum Parsimony Tree', venue: 'FDSE 2024 · Springer', url: 'https://doi.org/10.1007/978-981-96-0437-1_12', authors: 'Hoang Huu Bach, Duc Kien Nguyen, Nghiem Nguyen Viet Dung', detail: 'Future Data and Security Engineering (FDSE 2024), Communications in Computer and Information Science, vol. 2310, pp. 158-170. Springer, 2024', doi: '10.1007/978-981-96-0437-1_12' },
+  { title: 'An Empirical Heuristic Algorithm for Solving the Student-Project Allocation Problem with Ties', venue: 'ICAART 2023', url: 'https://doi.org/10.5220/0011731800003393', authors: 'Hoang Huu Bach, Nguyen Thi Thuong, Son Thanh Cao', detail: 'Proceedings of the 15th International Conference on Agents and Artificial Intelligence (ICAART 2023), vol. 3, pp. 665-672. SCITEPRESS, 2023', doi: '10.5220/0011731800003393' },
+  { title: 'An Improved Reverse Distillation Model for Unsupervised Anomaly Detection', venue: 'IMCOM 2023 · IEEE', url: 'https://doi.org/10.1109/IMCOM56909.2023.10035610', authors: 'Nguyen Van Duc, Hoang Huu Bach, Le Hong Trang', detail: '2023 17th International Conference on Ubiquitous Information Management and Communication (IMCOM), pp. 1-6. IEEE, 2023', doi: '10.1109/IMCOM56909.2023.10035610' }
 ];
 
 export const skills = [
