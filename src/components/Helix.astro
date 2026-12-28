@@ -1,0 +1,33 @@
+---
+// Decorative DNA double helix behind every page. Opacity and position are set in global.css (.helix).
+const A = 62, CX = 90, STEP = 17, TURN = 20, TURNS = 8; // amplitude, centre, rung spacing, rungs per turn, turns drawn
+const PERIOD = STEP * TURN;
+const HEIGHT = PERIOD * TURNS;
+const f = (n) => n.toFixed(1);
+const at = (y, shift) => { const p = (y / PERIOD) * Math.PI * 2 + shift; return { x: CX + A * Math.sin(p), z: Math.cos(p) }; };
+const strand = (shift) => Array.from({ length: PERIOD / 10 + 1 }, (_, i) => `${i ? 'L' : 'M'}${f(at(i * 10, shift).x)},${i * 10}`).join('');
+// Base pairs repeat every turn so the drift loops without a jump: A-T and G-C, in both directions.
+const SEQ = 'ATGCGATTACAGGCTAACGT', PAIR = { A: 'T', T: 'A', G: 'C', C: 'G' };
+const COLOR = { A: '#4b3a92', T: '#12a594', G: '#262c72', C: '#e5674f' };
+const rungs = Array.from({ length: TURN }, (_, i) => {
+  const y = i * STEP + STEP / 2, a = at(y, 0), b = at(y, Math.PI), base = SEQ[i];
+  return { y, a, b, ca: COLOR[base], cb: COLOR[PAIR[base]] };
+});
+---
+<div class="helix" aria-hidden="true">
+  <svg width="0" height="0"><defs><g id="helix-turn">
+    {rungs.map(r => <>
+      <path d={`M${f(r.a.x)},${r.y}H${CX}`} stroke={r.ca} stroke-width="3" />
+      <path d={`M${CX},${r.y}H${f(r.b.x)}`} stroke={r.cb} stroke-width="3" />
+    </>)}
+    <path d={strand(0)} fill="none" stroke="#262c72" stroke-width="5" stroke-linecap="round" />
+    <path d={strand(Math.PI)} fill="none" stroke="#4b3a92" stroke-width="5" stroke-linecap="round" />
+    {rungs.map(r => <>
+      <circle cx={f(r.a.x)} cy={r.y} r={f(5 + 2 * r.a.z)} fill="#262c72" />
+      <circle cx={f(r.b.x)} cy={r.y} r={f(5 + 2 * r.b.z)} fill="#4b3a92" />
+    </>)}
+  </g></defs></svg>
+  {['right', 'left'].map(side => <svg class={side} viewBox={`0 0 180 ${HEIGHT}`} width="180" height={HEIGHT} style={`--turn:${PERIOD}px`}>
+    <g class="drift">{Array.from({ length: TURNS }, (_, i) => <use href="#helix-turn" y={i * PERIOD} />)}</g>
+  </svg>)}
+</div>

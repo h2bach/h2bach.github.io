@@ -47,6 +47,14 @@ body { overflow-x: clip; }
     radial-gradient(22% 28% at 10% 75%, rgba(75, 58, 146, .14), transparent 70%); }
 @keyframes smoke { 0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); } 50% { transform: translate3d(6vw, 4vh, 0) rotate(4deg) scale(1.08); } 100% { transform: translate3d(-5vw, 2vh, 0) rotate(-3deg) scale(1.03); } }
 @keyframes smoke2 { 0% { transform: translate3d(0, 0, 0) scale(1); opacity: .6; } 50% { transform: translate3d(-7vw, 5vh, 0) scale(1.12); opacity: 1; } 100% { transform: translate3d(5vw, -3vh, 0) scale(1.04); opacity: .75; } }
+
+/* DNA double helix at both page edges, behind the content. Change the opacity here (20-30%). */
+.helix { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .26; }
+.helix svg { position: absolute; top: -20vh; max-width: none; }
+.helix .right { right: max(-36px, calc(50vw - 760px)); transform: rotate(9deg); transform-origin: 50% 60vh; }
+.helix .left { left: max(-120px, calc(50vw - 780px)); transform: rotate(9deg) scale(.8); transform-origin: 50% 60vh; }
+.helix .drift { animation: helix 60s linear infinite; }
+@keyframes helix { to { transform: translateY(calc(-1 * var(--turn))); } }
 .wrap { width: min(var(--wide), calc(100% - 40px)); margin-inline: auto; }
 .skip { position: absolute; left: 16px; top: -100px; background: #fff; padding: 10px 14px; z-index: 20; }
 .skip:focus { top: 10px; }
@@ -206,6 +214,11 @@ figcaption { color: var(--faint); font-size: .8125rem; margin-top: 10px; }
   .resume-grid, .skills, .teach-grid, .teach-shots { grid-template-columns: minmax(0, 1fr); }
   .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 860px) {
+  .helix { opacity: .2; }
+  .helix .right { right: -104px; }
+  .helix .left { display: none; }
+}
 @media (max-width: 600px) {
   .frame.wide { aspect-ratio: 16 / 10; }
   .header { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 0 4px; }
@@ -215,6 +228,6 @@ figcaption { color: var(--faint); font-size: .8125rem; margin-top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .smoke i, .placeholder { animation: none; }
+  .smoke i, .placeholder, .helix .drift { animation: none; }
   * { transition: none !important; }
 }
