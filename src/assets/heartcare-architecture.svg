@@ -1,0 +1,18 @@
+<svg viewBox="0 0 760 442" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hc-t hc-d" style="width:100%;height:auto;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif">
+<title id="hc-t">HeartCare AI architecture</title>
+<desc id="hc-d">A web chat calls a Go agent. The agent calls an LLM provider and an MCP layer with 16 tools. The MCP layer calls the Python retrieval core and the Go hospital information service, which a React data dashboard also uses.</desc>
+<defs><marker id="hc-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#8c8fa6"/></marker></defs>
+<path d="M380,82 V122" fill="none" stroke="#8c8fa6" stroke-width="1.4" marker-end="url(#hc-a)"/>
+<path d="M380,204 V244" fill="none" stroke="#8c8fa6" stroke-width="1.4" marker-end="url(#hc-a)"/>
+<path d="M273,163 H222" fill="none" stroke="#8c8fa6" stroke-width="1.4" marker-end="url(#hc-a)" marker-start="url(#hc-a)"/>
+<path d="M273,285 H115 V362" fill="none" stroke="#8c8fa6" stroke-width="1.4" marker-end="url(#hc-a)"/>
+<path d="M487,285 H608 V362" fill="none" stroke="#8c8fa6" stroke-width="1.4" marker-end="url(#hc-a)"/>
+<path d="M698,82 V362" fill="none" stroke="#8c8fa6" stroke-width="1.4" marker-end="url(#hc-a)"/>
+<rect x="273" y="8" width="214" height="74" rx="10" fill="#fff" stroke="#c9cbe0"/><text x="287" y="34" font-size="14.5" font-weight="600" fill="#161936">Web chat</text><text x="287" y="53" font-size="12.5" fill="#5d6079">React, TypeScript</text><text x="287" y="70" font-size="12.5" fill="#5d6079">Text and voice questions</text>
+<rect x="538" y="8" width="214" height="74" rx="10" fill="#fff" stroke="#c9cbe0"/><text x="552" y="34" font-size="14.5" font-weight="600" fill="#161936">Data dashboard</text><text x="552" y="53" font-size="12.5" fill="#5d6079">React, TypeScript</text><text x="552" y="70" font-size="12.5" fill="#5d6079">Versioned data editing</text>
+<rect x="8" y="126" width="214" height="74" rx="10" fill="#fff" stroke="#c9cbe0"/><text x="22" y="152" font-size="14.5" font-weight="600" fill="#161936">LLM providers</text><text x="22" y="171" font-size="12.5" fill="#5d6079">DeepSeek, Gemini, FPT</text><text x="22" y="188" font-size="12.5" fill="#5d6079">Rotation with failover</text>
+<rect x="273" y="126" width="214" height="74" rx="10" fill="#262c72" stroke="#262c72"/><text x="287" y="152" font-size="14.5" font-weight="600" fill="#fff">AI agent and API</text><text x="287" y="171" font-size="12.5" fill="#d5d7ee">Go · tool-calling loop</text><text x="287" y="188" font-size="12.5" fill="#d5d7ee">Checks and numbers citations</text>
+<rect x="273" y="248" width="214" height="74" rx="10" fill="#fff" stroke="#c9cbe0"/><text x="287" y="274" font-size="14.5" font-weight="600" fill="#161936">MCP layer</text><text x="287" y="293" font-size="12.5" fill="#5d6079">16 tools: search, hospital</text><text x="287" y="310" font-size="12.5" fill="#5d6079">data and clock</text>
+<rect x="8" y="362" width="214" height="74" rx="10" fill="#fff" stroke="#c9cbe0"/><text x="22" y="388" font-size="14.5" font-weight="600" fill="#161936">Retrieval core</text><text x="22" y="407" font-size="12.5" fill="#5d6079">Python · BM25, BGE-M3</text><text x="22" y="424" font-size="12.5" fill="#5d6079">Fusion and reranking</text>
+<rect x="538" y="362" width="214" height="74" rx="10" fill="#fff" stroke="#c9cbe0"/><text x="552" y="388" font-size="14.5" font-weight="600" fill="#161936">Hospital info service</text><text x="552" y="407" font-size="12.5" fill="#5d6079">Go · REST API</text><text x="552" y="424" font-size="12.5" fill="#5d6079">Doctors, rooms, schedules</text>
+</svg>

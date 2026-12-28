@@ -30,16 +30,16 @@
 \cventry{Jul 2026}{Tech Lead · AI Lead · Core Engineer}{HeartCare AI --- hospital information assistant}{github.com/h2bach/hospital-chatbot}{}{%
 \begin{itemize}
 \item Conceived a Vietnamese assistant for patients of Hanoi Heart Hospital that answers questions on services, prices, BHYT coverage, procedures and doctor schedules, cites its sources, and redirects emergencies to 115.
-\item Built the retrieval-to-citation path: a BHYT index that keeps each covered service linked to its legal basis (12,757 chunks from 3 sources, 19 legal documents), evidence retrieval over MCP, numbered inline citations and a ``view context'' API in the Go agent.
+\item Built the retrieval-to-citation path: a BHYT index that keeps each covered service linked to its legal basis (12,757 chunks from 3 sources, 19 legal documents), evidence retrieval over MCP, numbered citations checked against recorded tool results, and a ``view context'' API in the Go agent.
 \item Evaluated retrieval on a 28-question golden set: hybrid BM25 + BGE-M3 with reranking raised Recall@1 from 0.79 to 0.96 (MRR@5 0.98); measured per source, since reranking hurt one process/price subset.
-\item Wrote the synthetic hospital dataset and the data-service REST API and schema; services run under Docker Compose with Go, pytest and Vitest suites.
+\item Wrote the synthetic hospital dataset and the data-service REST API and schema; packaged four services with Docker Compose, with Go, pytest and Vitest suites; runs on a Linux server as a research demo.
 \end{itemize}}
 \cventry{2025 -- now}{Personal project · market data, LLM agents \& portfolio optimisation}{BQuant}{github.com/h2bach/BQuant}{}{%
 \begin{itemize}
-\item Python ETL of 10 years of VN30 data (146,058 daily rows, 62 historical constituents, 15-minute bars) into DuckDB and Parquet with reconciliation, freshness manifests and resilience tests.
-\item 16 dbt models (5 staging, 6 intermediate, 5 marts) guarded by 79 data tests; latest build 95/95 nodes passing; same models run on DuckDB or BigQuery.
-\item Custom Python LLM agents for market, symbol and risk analysis using warehouse context, persisted knowledge and recommendation records; walk-forward backtesting with a settlement-aware simulated ledger.
-\item QUBO formulation of asset selection, prototyped with QAOA (Qiskit, COBYLA) and an exact classical fallback.
+\item Python ETL into DuckDB and Parquet: 179,260 symbol-days from 2015 to 2026 for all 67 tickers that have been in VN30, delisted names included; 99.94\% of VN30 rows pass point-in-time quality checks.
+\item 16 dbt models (5 staging, 6 intermediate, 5 marts) guarded by 79 data tests; latest public build 95/95 nodes passing; same models run on DuckDB or BigQuery.
+\item Custom Python LLM agents for market, symbol and risk analysis; backtests with fees, tax, T+2.5 settlement, price limits and a locked 12-month holdout, comparing GRU, LightGBM and ridge ranking with classical allocation.
+\item QUBO asset selection solved with simulated QAOA (Qiskit) and graded against exact enumeration: optimum found in 71\% of 96 solves. Deployed as a five-section web app.
 \end{itemize}}
 \cventry{2024 -- now}{M.Sc. research · neoantigen prediction with Mixture-of-Experts}{MHPE}{}{}{%
 \begin{itemize}

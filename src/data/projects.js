@@ -1,4 +1,5 @@
 import lineageSvg from '../assets/bquant-lineage.svg?raw';
+import heartcareSvg from '../assets/heartcare-architecture.svg?raw';
 
 // Projects in display order. `image` is the illustration shown on cards and at the top of each case study;
 // while it is null, a plain colour panel with the project name is shown instead.
@@ -18,18 +19,21 @@ export const projects = [
     facts: [['12,757', 'indexed chunks'], ['0.96', 'Recall@1 after reranking'], ['16', 'MCP tools']],
     repository: 'https://github.com/h2bach/hospital-chatbot',
     glance: [
-      'A Go agent calls an LLM (DeepSeek or Gemini) with tool calling and reaches its data through an MCP layer: one retrieval tool, 14 hospital-data tools and a clock tool.',
+      'A Go agent calls an LLM (DeepSeek, Gemini or FPT) with tool calling and reaches its data through an MCP layer: one retrieval tool, 14 hospital-data tools and a clock tool.',
       'The retrieval service indexes the hospital price list, BHYT coverage data with its legal basis, and the patient reception process: 12,757 chunks with 0 duplicate ids.',
-      'Every answer carries numbered citations; opening one shows the cited passage and its neighbours from the same section.'
+      'Every answer carries numbered citations; opening one shows the cited passage and its neighbours from the same section.',
+      'It runs on a Linux server as a research demo. It is not a hospital service.'
     ],
     question: 'How can a hospital assistant answer patients’ administrative questions quickly without inventing prices, rules or schedules?',
     contribution: 'I came up with HeartCare AI and built the path from documents to cited answers: a BHYT index that keeps each covered service linked to its legal basis, evidence retrieval over MCP with inline citations and a “view context” API, reranking and the retrieval evaluation. I also wrote the synthetic hospital dataset and the data-service API schema used during development, and prepared the repository for public release.',
     sections: [
-      { heading: 'Architecture', text: 'Four services run under Docker Compose. Only the chat (port 8080) and the data dashboard (port 8082) are exposed; the retrieval core and the hospital information service talk inside the Docker network. Retrieval runs on CPU by default.', bullets: ['Web chat (React, Vite, TypeScript) → AI agent and API (Go) with an LLM provider (DeepSeek or Gemini).', 'Agent → MCP layer: searchRAG, 14 hospital-data tools and a clock tool.', 'MCP → retrieval core (Python: BM25, BGE-M3, fusion, reranking) and hospital info service (Go: doctors, rooms, schedules).', 'A React data dashboard reads the hospital info service.'] },
+      { heading: 'Architecture', text: 'Four services run under Docker Compose. Only the chat and the data dashboard are exposed; the retrieval core and the hospital information service talk inside the Docker network. Retrieval runs on CPU by default.', svg: heartcareSvg },
+      { heading: 'From question to cited answer', text: 'The agent never passes a source to the reader on the model’s word alone. It records what each tool returned, and only citations that match that record reach the answer.', bullets: ['The agent works in a loop: the model asks for a tool, the agent runs it and returns the result, up to 30 turns per question.', 'Each tool result is stored as evidence with its own id. The model cites ids; the agent validates them and turns them into numbered citations.', 'The retrieval core labels each result as exact, approximate, insufficient or blocked, so the assistant knows when it should not answer.', 'Requests rotate across the configured LLM providers and move to the next one after a failure. A tool-calling sequence stays with one provider so its context is not broken.', 'Questions can also be spoken: the chat records audio and a speech-to-text service turns it into a question.'] },
+      { heading: 'Keeping hospital data current', text: 'Doctors, rooms, schedules and scheduling rules live in 10 structured datasets behind a Go service, so changing facts are looked up rather than remembered by the model.', bullets: ['Every edit carries the version it started from. If someone else changed the data first, the save is refused instead of overwriting their work.', 'Primary keys and references between datasets are checked before anything is saved, and files are replaced in one step.', 'The dashboard receives changes as they happen through server-sent events.'] },
       { heading: 'Retrieval that can be checked', text: 'Questions are answered from three sources. Each chunk keeps its source line and, for BHYT entries, the legal documents it rests on, so a citation can point back to the exact row.', table: [['Source', 'Chunks', 'What it holds'], ['BHYT coverage data', '9,750', 'Covered services, prices and 19 linked legal documents'], ['Hospital price list', '2,946', 'Service names and prices, normalised from the published list'], ['Reception process', '61', 'Steps of the patient intake procedure']] },
       { heading: 'Measuring the retriever', text: 'Retrieval was tested against a golden set of 28 questions. Lexical BM25 and BGE-M3 dense retrieval were fused with reciprocal rank fusion, then re-scored with bge-reranker-v2-m3 over the top 20 candidates. Reranking lifted Recall@1 from 0.79 to 0.96. On a separate process-and-price subset it lowered Recall@1 (0.77 to 0.69), which is why the evaluation scripts are kept in the repository and run per source.', table: [['Retrieval setup', 'Recall@1', 'MRR@5'], ['BM25 (lexical)', '0.82', '0.82'], ['BGE-M3 dense', '0.89', '0.91'], ['Hybrid (reciprocal rank fusion)', '0.79', '0.87'], ['Hybrid + bge-reranker-v2-m3', '0.96', '0.98']] },
-      { heading: 'Safety and scope', text: 'The assistant is not a medical device. It does not diagnose, prescribe or read medical records.', bullets: ['Emergency symptoms such as chest pain or fainting get an instruction to call 115 or go to the emergency department, with no treatment advice.', 'When retrieved evidence is not enough, the assistant says so and points to the hospital’s own channels.', 'API keys stay in environment variables; the public repository has security and contribution guides and an Apache 2.0 licence.'] },
-      { heading: 'Testing and delivery', text: 'The repository has test suites for each part: Go tests for the agent and the data service, pytest for the retrieval core, and Vitest for both web front ends. The system starts with one docker compose command.' }
+      { heading: 'Safety and scope', text: 'The assistant is not a medical device. It does not diagnose, prescribe or read medical records.', bullets: ['Emergency symptoms such as chest pain or fainting get an instruction to call 115 or go to the emergency department, with no treatment advice.', 'When retrieved evidence is not enough, the assistant says so and points to the hospital’s own channels.', 'Chat sessions are kept apart by device, so one device does not see another’s conversation.', 'API keys stay in environment variables; the public repository has security and contribution guides and an Apache 2.0 licence.'] },
+      { heading: 'Testing and delivery', text: 'Each part has its own test suite, and the system starts with one docker compose command. Health checks hold the agent back until the services it depends on are ready.', table: [['Part', 'Test functions', 'Tool'], ['Agent and data service', '52', 'Go test'], ['Retrieval core', '34', 'pytest'], ['Chat and dashboard', '9', 'Vitest']] }
     ]
   },
   {
@@ -39,20 +43,30 @@ export const projects = [
     summary: 'A Vietnamese equity research platform that combines a tested market-data warehouse, quantitative signals, custom LLM agents and a QAOA-based portfolio optimisation prototype.',
     image: 'figures/bquant.webp',
     imageAlt: 'Illustration of BQuant: market data flowing through a data warehouse into charts, AI agents and a portfolio.',
-    facts: [['16', 'dbt models'], ['79', 'data tests'], ['95/95', 'dbt build passing']],
+    shots: [
+      { src: 'figures/bquant/data-quality.webp', alt: 'BQuant data quality page: 179,260 symbol-days, 98.3% passing overall, 99.94% passing for VN30 members, 67 tickers, and a bar chart of flagged days by reason.', caption: 'Data quality page: how much history is held, how much of it passes, and why the rest is flagged.' },
+      { src: 'figures/bquant/index-chart.webp', alt: 'BQuant market page: one year of VN-Index candles with 50 and 200 session averages and a colour strip marking the trend.', caption: 'Market page: VN-Index with moving averages and a strip that marks the trend of each session.' }
+    ],
+    shotsNote: 'Two screens from the running app, taken on 28 December 2026. Signals and ticker-level results are left out on purpose.',
+    facts: [['179,260', 'symbol-days checked'], ['99.94%', 'VN30 rows passing'], ['79', 'dbt data tests']],
     repository: 'https://github.com/h2bach/BQuant',
     report: 'projects/bquant/report/',
     glance: [
-      'Python ETL loads 10 years of VN30 market data (146,058 daily rows across 62 historical constituents, plus 15-minute bars) into DuckDB and Parquet.',
-      '16 dbt models in three layers are guarded by 79 data tests; the latest dbt build completed 95/95 nodes without a failure.',
-      'The marts feed a VN30 market report, a FastAPI/NiceGUI analytics app, walk-forward backtesting, LLM agents and a QAOA portfolio prototype.'
+      'The running app covers January 2015 to December 2026: 179,260 symbol-days over 2,989 sessions, for all 67 tickers that have been in VN30, delisted names included.',
+      '16 dbt models in three layers are guarded by 79 data tests; the latest build in the public repository completed 95/95 nodes without a failure.',
+      'A web app built on this data has five sections: market, signals, symbols, portfolio and data quality. Backtests follow Vietnamese trading rules, and the final 12 months stay locked.'
     ],
     question: 'How can market data, quantitative signals, AI reasoning and constrained portfolio construction work together in one research and decision-support platform?',
-    contribution: 'Built the market-data foundation, the SQL analytics, custom Python agents, simulated trading and backtesting, and a QAOA portfolio optimisation prototype for Vietnamese equities.',
+    contribution: 'I designed and built BQuant alone: the market-data foundation, the SQL analytics, custom Python agents, simulated trading and backtesting, learned ranking models, a QAOA portfolio optimisation prototype and the web app that shows all of it.',
     sections: [
-      { heading: 'The data solution', text: 'Canonical market observations live in DuckDB, with Parquet files for downstream charting. Intraday delta data is kept apart from the stable base and reconciled at the end of the day. A file manifest records coverage and supports freshness checks. The same models also run on BigQuery through a second dbt target.', bullets: ['Python workflows handle daily, intraday, universe and market-index data.', 'Five staging models normalise source data; six intermediate models compute reusable features; five marts expose analytical outputs.', 'SQL uses CTEs, joins, lag-based returns, rolling windows and conditional quality classifications.'] },
+      { heading: 'The data solution', text: 'The public repository holds an earlier snapshot: 10 years of VN30 history, 146,058 daily rows across 62 constituents, plus 15-minute bars. Canonical market observations live in DuckDB, with Parquet files for downstream charting. Intraday delta data is kept apart from the stable base and reconciled at the end of the day. A file manifest records coverage and supports freshness checks. The same models also run on BigQuery through a second dbt target.', bullets: ['Python workflows handle daily, intraday, universe and market-index data.', 'Five staging models normalise source data; six intermediate models compute reusable features; five marts expose analytical outputs.', 'SQL uses CTEs, joins, lag-based returns, rolling windows and conditional quality classifications.'] },
       { heading: 'Lineage', text: 'Six warehouse tables flow through staging, intermediate and mart layers. The diagram is generated from the dbt manifest.', svg: lineageSvg },
       { heading: 'Modelling decisions', text: 'The daily grain is symbol × trading date; intraday observations use symbol × bar time. Universe membership is kept separately so calculations follow the active VN30 universe. Data quality is an output of its own, not an assumption.', table: [['Layer', 'Examples', 'Purpose'], ['Staging · 5', 'Daily OHLCV, intraday, index, universe, manifest', 'Normalise keys and source observations'], ['Intermediate · 6', 'Returns, liquidity, breadth, freshness', 'Reuse calculations across outputs'], ['Marts · 5', 'Features, market regime, technical signals, quality, agent context', 'Provide consistent downstream datasets']] },
+      { heading: 'Data quality as a feature', text: 'Prices are checked before any strategy may use them. A flag uses only what was known on that day, so later knowledge does not leak into past decisions. For stocks while they were in VN30, 99.94% of rows pass, and 98.3% pass across every tracked ticker.', table: [['Flag', 'What it catches'], ['Untraded', 'Days with no trading in the stock'], ['Source mismatch', 'Data sources that disagree'], ['Outside limits', 'Prices beyond the daily price limits'], ['Invalid OHLC', 'Open, high, low and close that contradict each other'], ['After gap', 'The day that follows a gap in the data']] },
+      { heading: 'Index membership with evidence', text: 'A backtest on today’s VN30 list would quietly favour companies that survived. BQuant stores when each ticker joined and left the index, and links the exchange document or press report behind each change. Entries before the first documented change are marked as derived.' },
+      { heading: 'Backtests with local trading rules', text: 'Simulated portfolios pay fees and tax, wait for T+2.5 settlement, and respect price limits and volume caps. I make no performance claim here: the last 12 months are a locked holdout that has not been opened.', bullets: ['Learned ranking models (GRU, LightGBM, ridge) are compared with rule-based selection and classical allocation: equal weight, mean-variance, risk parity and minimum variance.', 'Every strategy is measured against equal weight with a 95% interval, so a difference that could be chance is shown as such.', 'A small-account study measures what whole lots of 100 shares and costlier odd lots do to each portfolio.'] },
+      { heading: 'Checking the quantum optimiser', text: 'Asset selection is written as a QUBO and solved with QAOA in simulation. Exact enumeration gives the true optimum for the same problem, so the quantum result can be graded. Over 96 solves with 12,870 feasible portfolios each, QAOA found the exact optimum 71% of the time.', table: [['Solver', 'Solves', 'Found the optimum', 'Median rank', 'Worst rank'], ['Exact enumeration', '96', '100%', '1', '1'], ['QAOA (simulated)', '96', '71%', '1', '11']] },
+      { heading: 'Asking the data', text: 'The market page has a question box that accepts Vietnamese or English. Answers quote stored rows only, so a reply can be traced to the warehouse.' },
       { heading: 'Agents and optimisation on top of the marts', text: 'Research components sit on the marts and stay separate from the data foundation:', bullets: ['Technical-indicator signals and market context.', 'Walk-forward backtesting with a simulated trading ledger.', 'Custom Python LLM agents for market, symbol and risk analysis, with persisted knowledge and recommendation records.', 'A QAOA portfolio-selection prototype (Qiskit simulation) with a classical fallback.'] }
     ]
   },
@@ -108,10 +122,10 @@ export const publications = [
 ];
 
 export const skills = [
-  ['LLM systems', 'Retrieval (BM25, BGE-M3, reranking), tool calling, MCP, citations, retrieval evaluation'],
-  ['Machine learning', 'PyTorch, sequence models, attention, Mixture-of-Experts, ablations'],
+  ['LLM systems', 'Retrieval (BM25, BGE-M3, reranking), tool calling, MCP, validated citations, provider failover, retrieval evaluation'],
+  ['Machine learning', 'PyTorch, sequence models (BiLSTM, GRU), attention, Mixture-of-Experts, LightGBM, ablations, holdout discipline'],
   ['Data', 'Python, SQL, dbt, DuckDB, Parquet, BigQuery target, data tests'],
-  ['Software', 'Go, Python, TypeScript/React, Node.js, Docker Compose, Git, Linux']
+  ['Software', 'Go, Python, TypeScript/React, Node.js, FastAPI, Docker Compose, Git, Linux deployment']
 ];
 
 // Teaching: courses taught and open course materials.
