@@ -133,7 +133,7 @@ export const projects = [
         caption: 'A search for “voọc” (langur) returns matching species by Vietnamese, English and scientific name.' }
     ],
     galleryNote: 'Screens from a local run on 28 December 2026 with the species records in the repository. The query is a reference sequence already held in the database, used as a test sample.',
-    facts: [],
+    facts: [], repository: 'https://github.com/h2bach/dnatracker_clone',
     question: 'How can researchers search species records and move from genetic sequences to a phylogenetic tree within one platform?',
     contribution: 'Refactored and extended an existing Node.js/AngularJS platform for a new database and a phylogenetic-inference workflow, connecting species records with search and analysis tools.',
     sections: [
